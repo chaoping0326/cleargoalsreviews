@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alleven: Read the Shelf as a Stack, Not a Category | ClearGoals Reviews</title>
+    <meta name="description" content="Alleven splits into treatment, preparation and colour. How the layers stack, where the $100 free-shipping line falls, and what to add when a discount moves it.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --dark:#181C20;
+            --dark-mid:#22272D;
+            --teal:#0D9488;
+            --teal-light:#2DD4BF;
+            --teal-pale:#E6F7F4;
+            --coral:#E8725C;
+            --sand:#FAF9F7;
+            --sand-deep:#F0EDE8;
+            --white:#FFF;
+            --warm:#5C6370;
+            --muted:#9CA3AF;
+            --line:#E5E2DC;
+            --shadow:0 4px 16px rgba(24,28,32,0.07);
+            --shadow-lg:0 12px 36px rgba(24,28,32,0.12);
+            --t:all .3s ease;
+        }
+        body {
+            font-family:'Outfit',sans-serif;
+            background:var(--sand);
+            color:var(--warm);
+            line-height:1.9;
+        }
+        h1,h2,h3,h4 { font-family:'Lora',serif; color:var(--dark); }
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+        header {
+            position:sticky;
+            top:0;
+            z-index:999;
+            background:rgba(250,249,247,0.88);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--line);
+        }
+        .nav-wrap { display:flex; justify-content:space-between; align-items:center; height:68px; }
+        .logo {
+            font-family:'Outfit',sans-serif;
+            font-size:21px;
+            font-weight:700;
+            color:var(--dark);
+            text-decoration:none;
+            letter-spacing:-0.3px;
+        }
+        .logo span { color:var(--teal); }
+        .nav-links a {
+            color:var(--warm);
+            text-decoration:none;
+            margin-left:30px;
+            font-size:14px;
+            font-weight:500;
+            transition:var(--t);
+        }
+        .nav-links a:hover { color:var(--teal); }
+        .article-wrap { max-width:780px; margin:64px auto; }
+        .crumb { font-size:13px; color:var(--muted); margin-bottom:22px; }
+        .crumb a { color:var(--muted); text-decoration:none; }
+        .crumb a:hover { color:var(--teal); }
+        .pill {
+            display:inline-block;
+            background:var(--teal-pale);
+            color:var(--teal);
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1.2px;
+            padding:6px 16px;
+            border-radius:30px;
+            margin-bottom:16px;
+        }
+        .article-wrap h1 { font-size:38px; line-height:1.3; margin-bottom:22px; }
+        .standfirst {
+            font-size:17.5px;
+            color:var(--warm);
+            margin-bottom:30px;
+            padding-bottom:26px;
+            border-bottom:1px solid var(--line);
+        }
+        .meta { font-size:13px; color:var(--muted); margin-bottom:30px; }
+        .article-body p { font-size:16.5px; margin-bottom:20px; }
+        .article-body h2 { font-size:27px; margin:44px 0 14px; }
+        .article-body h3 { font-size:20px; margin:30px 0 10px; color:var(--dark); }
+        .article-body ul, .article-body ol { margin:0 0 22px 20px; }
+        .article-body li { margin-bottom:9px; font-size:16px; }
+        .article-body li strong, .article-body p strong { color:var(--dark); }
+        .article-body a:not(.btn-teal) {
+            color:var(--teal);
+            font-weight:600;
+            text-decoration:none;
+            border-bottom:1px solid rgba(13,148,136,0.3);
+        }
+        .article-body a:not(.btn-teal):hover { color:var(--teal-light); }
+        .note {
+            background:var(--teal-pale);
+            border-left:4px solid var(--teal);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .note strong { color:var(--teal); }
+        .note p { margin-bottom:0; }
+        .warn {
+            background:#FFF1EE;
+            border-left:4px solid var(--coral);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .warn strong { color:var(--coral); }
+        .warn p { margin-bottom:0; }
+        .card {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:28px 30px;
+            box-shadow:var(--shadow);
+            margin:28px 0;
+        }
+        .card h3 { margin-top:0; color:var(--teal); }
+        .card p:last-child { margin-bottom:0; }
+        table {
+            width:100%;
+            border-collapse:collapse;
+            margin:26px 0;
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:14px;
+            overflow:hidden;
+            font-size:15px;
+        }
+        th {
+            background:var(--sand-deep);
+            text-align:left;
+            padding:13px 16px;
+            font-family:'Outfit',sans-serif;
+            font-weight:700;
+            font-size:13px;
+            color:var(--dark);
+        }
+        td { padding:13px 16px; border-top:1px solid var(--line); }
+        td b { color:var(--teal); }
+        .verdict {
+            background:var(--dark);
+            border-radius:20px;
+            padding:34px;
+            margin:40px 0;
+        }
+        .verdict h3 { color:#fff; margin-top:0; }
+        .verdict .n {
+            font-family:'Lora',serif;
+            font-size:42px;
+            color:var(--teal-light);
+            margin-bottom:12px;
+        }
+        .verdict p { color:#C6CAD0; margin-bottom:0; font-size:16px; }
+        .verdict p + p { margin-top:12px; }
+        .cta {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:22px;
+            padding:38px 32px;
+            text-align:center;
+            margin:40px 0;
+            box-shadow:var(--shadow-lg);
+        }
+        .cta h3 { margin-top:0; font-size:24px; }
+        .cta p { color:var(--muted); font-size:15px; margin-bottom:22px; }
+        .btn-teal {
+            display:inline-block;
+            background:var(--teal);
+            color:#fff;
+            padding:14px 34px;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:14px;
+            box-shadow:0 4px 16px rgba(13,148,136,0.25);
+            transition:var(--t);
+        }
+        .btn-teal:hover { background:var(--teal-light); transform:translateY(-3px); }
+        footer { background:var(--dark); padding:56px 0 28px; margin-top:80px; }
+        .footer-grid {
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 1fr;
+            gap:40px;
+            margin-bottom:44px;
+        }
+        .footer-col h4 {
+            color:#fff;
+            margin-bottom:16px;
+            font-family:'Outfit',sans-serif;
+            font-size:16px;
+            font-weight:700;
+        }
+        .footer-col p { color:var(--muted); font-size:14px; }
+        .footer-col a {
+            display:block;
+            color:var(--muted);
+            text-decoration:none;
+            margin-bottom:10px;
+            font-size:14px;
+            transition:var(--t);
+        }
+        .footer-col a:hover { color:var(--teal-light); }
+        .copyright {
+            text-align:center;
+            color:#4A4E56;
+            font-size:13px;
+            padding-top:20px;
+            border-top:1px solid rgba(255,255,255,0.06);
+        }
+        @media(max-width:992px) { .footer-grid { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:640px) {
+            .article-wrap h1 { font-size:27px; }
+            .footer-grid { grid-template-columns:1fr; }
+            .nav-links { display:none; }
+            table { font-size:13.5px; }
+            th,td { padding:10px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="../index.html" class="logo">Clear<span>Goals</span></a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">Reviews</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container article-wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Reviews</a> / Alleven guide</div>
+        <span class="pill">Lifestyle</span>
+        <h1>Alleven: Read the Shelf as a Stack, Not a Category</h1>
+        <p class="standfirst">The fastest way to understand Alleven is to stop reading it as a makeup brand or a skincare brand and start reading it as a stack. At the bottom is treatment, in the middle is preparation, and on top is colour. Almost every product on the site belongs to one of those three layers, and the prices follow the layer rather than the packaging: treatment runs from <strong>$44</strong> to <strong>$135</strong>, colour from <strong>$39</strong> to <strong>$115</strong>, and the tool that applies the colour costs <strong>$46</strong>. Once the stack is clear, the free-shipping line at <strong>$100</strong> stops being a marketing detail and becomes the thing that actually decides what goes in the bag.</p>
+        <div class="meta">November 3, 2026 &middot; 7 min read</div>
+
+        <div class="article-body">
+        <h2>Treatment Is the Bottom of the Stack</h2>
+        <p>The treatment layer is where the range is most serious, and it is priced accordingly. <strong>TOTAL FACE SERUM</strong> at <strong>$120</strong> and <strong>PRODIGY OIL</strong> at <strong>$135</strong> are the two most expensive things in the store, which tells you where the formulation effort went. Around them sit the cheaper steps that make them work: <strong>TOTAL TONER</strong> at <strong>$44</strong> is the preparation step, <strong>SUBLIME CREAM</strong> at <strong>$85</strong> is the seal on top, and <strong>STELLAR MASK</strong> at <strong>$89</strong> is the weekly rather than daily version of the same idea. The page also carries a peel-off radiance treatment, which belongs to the same bottom layer but behaves like an event rather than a habit.</p>
+        <p>The useful question in this layer is not which product is best but how many steps you will genuinely repeat. A three-step routine you keep doing beats a five-step routine you abandon in February. If you know you will only do two steps, take the serum and the cream and skip the toner; if you enjoy the ritual, the toner at <strong>$44</strong> is the cheapest way to lengthen it. The oil is the one product that does not need a partner, which is why it is also the easiest single purchase to justify.</p>
+        <h2>Colour Is a Finish, Not a Base</h2>
+        <p>The colour layer is deliberately light. <strong>INSTANT COLOUR</strong> at <strong>$39</strong> and <strong>INSTANT GLOW</strong> at <strong>$39</strong> are the entry points and they are priced like add-ons, because that is what they are: a finish applied over the treatment you already trust. <strong>INSTANT PERFECTOR</strong> at <strong>$115</strong> is the serious version of the same idea and costs nearly three times as much, so it is the one to buy only after the cheap version has proved it suits your skin. <strong>COLOUR SHIELD - BODY</strong> at <strong>$48</strong> extends the same logic to the body, which is a category most ranges of this size skip. The <strong>KABUKI</strong> at <strong>$46</strong> is the tool, and it is the piece people forget until the colour looks patchy.</p>
+        <h2>What the $100 Line Does to the Basket</h2>
+        <p>Free shipping on orders over <strong>$100</strong> is the single most useful number on the site, because several single products sit just underneath it. A <strong>$85</strong> cream does not qualify on its own. A <strong>$39</strong> colour does not come close. But two small things together usually do, which is why the range rewards pairing rather than buying one hero product.</p>
+        <table>
+            <thead><tr><th>Basket</th><th>What is in it</th><th>Total</th><th>Shipping</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>Colour only</td><td>INSTANT COLOUR + INSTANT GLOW + KABUKI</td><td>$124</td><td>Free</td></tr>
+            <tr>
+            <td>Base only</td><td>TOTAL TONER + SUBLIME CREAM</td><td>$129</td><td>Free</td></tr>
+            <tr>
+            <td>One and done</td><td>PRODIGY OIL</td><td>$135</td><td>Free</td></tr>
+            <tr>
+            <td>Treatment pair</td><td>TOTAL FACE SERUM + STELLAR MASK</td><td>$209</td><td>Free</td></tr>
+            <tr>
+            <td>The near miss</td><td>SUBLIME CREAM alone</td><td>$85</td><td>Below the line</td></tr>
+            <tr>
+            <td>The other near miss</td><td>INSTANT PERFECTOR alone</td><td>$115</td><td>Free, barely</td></tr>
+            </tbody>
+        </table>
+        <p>Full range and current prices: <a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=cae4u2_b6ddHHb8uueE_bntcwt_atpD37BLkATRspDWQJxuk7dAaPUNR0XVikxgCbpLXrBrfd64arJcY_a71UHNAw9rRpoTGS8D07ySwCA_c_c&new=https%3A%2F%2Falleven.com%2F" target="_blank" rel="sponsored nofollow noopener">Shop Alleven</a>.</p>
+        <h2>The Scent Sits Outside the Stack</h2>
+        <p>One part of the range does not fit the three-layer model at all: the fragrance, listed on the site as Cala eau de parfum and framed under a heading about the scent of joy. It is not a treatment and it is not a finish, so it does not help you build a routine — it is a separate decision, and it should be treated as one. The sensible approach is to buy it when you already know you like the brand rather than as the thing that introduces you to it, because a scent is the one purchase in this store that cannot be judged from a description.</p>
+        <h2>How the Discounts Change the Maths</h2>
+        <p>The site runs a sitewide 30% off that is applied automatically in the bag, and separately offers 15% off a first order for people who sign up. The first of those has a side effect worth planning for: 30% off a <strong>$135</strong> oil takes it to about <strong>$94.50</strong>, which drops the basket back under the free-shipping line. The same happens to the <strong>$120</strong> serum. So during a sitewide event the cheapest way to stay over the threshold is to add something small rather than to remove something — a <strong>$39</strong> colour or the <strong>$44</strong> toner will usually do it, and you end up with an extra product instead of a shipping charge.</p>
+        <p>The signup discount and the sitewide discount are two different offers, and the page does not promise that they stack. Assume they do not, and choose the one that fits the basket you actually want: 15% is better on a small first order, 30% is better on a restock of the treatment layer.</p>
+        <h2>The Order to Buy In</h2>
+        <ul>
+            <li>First, one treatment you will actually use daily: the serum at $120 or the oil at $135.</li>
+            <li>Second, the product that seals it: the cream at $85, which also pushes a small basket toward the free-shipping line.</li>
+            <li>Third, one colour: the instant colour at $39, plus the kabuki at $46 so it applies evenly.</li>
+            <li>Fourth, the weekly step: the mask at $89, once the daily routine has survived a month.</li>
+            <li>Fifth, the scent, last, and only if you already trust the rest of the range.</li>
+        </ul>
+        <blockquote><p>Buy the layer you will repeat, not the layer that photographs best. The treatment is the part of this shelf that earns its price; the colour is the part that finishes it.</p></blockquote>
+        <h2>Where the Range Is Thin</h2>
+        <p>This is a small range with a clear centre of gravity, and it is worth being honest about what that means. There is no deep shade matrix in the colour layer and no long list of cleansers, so anyone who needs a wide foundation range or a full twelve-step routine will have to fill the gaps elsewhere. What the store does offer is a short, legible set of steps at prices that make trying two of them realistic. That is a good fit for someone building a routine from scratch and a poor fit for someone replacing a settled one.</p>
+        <div class="cta">
+            <p><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=cae4u2_b6ddHHb8uueE_bntcwt_atpD37BLkATRspDWQJxuk7dAaPUNR0XVikxgCbpLXrBrfd64arJcY_a71UHNAw9rRpoTGS8D07ySwCA_c_c&new=https%3A%2F%2Falleven.com%2F" target="_blank" rel="sponsored nofollow noopener">Shop Alleven</a></p>
+        </div>
+        <p>Read the stack from the bottom up, buy the layer you will repeat, and let the small items carry the basket over the free-shipping line. The colour is the fun part, but the treatment is the reason to come back.</p>
+        <p style="font-size:13px;color:#888;">Alleven 的內容與價格以官網即時顯示為準（<a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=cae4u2_b6ddHHb8uueE_bntcwt_atpD37BLkATRspDWQJxuk7dAaPUNR0XVikxgCbpLXrBrfd64arJcY_a71UHNAw9rRpoTGS8D07ySwCA_c_c&new=https%3A%2F%2Falleven.com%2F" target="_blank" rel="sponsored nofollow noopener">官網</a>）。本站部分連結為聯盟連結，成交時我們可能獲得佣金，不影響你支付的價格。</p>
+        </div>
+    </main>
+
+<footer id="privacy">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ClearGoals Reviews</h4>
+                    <p>Independent product review site making buying decisions simpler. Real testing, honest verdicts, zero bias.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <a href="../index.html#guides">Tech &amp; Gadgets</a>
+                    <a href="../index.html#guides">Home &amp; Kitchen</a>
+                    <a href="../index.html#guides">Fitness &amp; Lifestyle</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#guides">All Reviews</a>
+                    <a href="../index.html#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2026 ClearGoals Reviews. All Rights Reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

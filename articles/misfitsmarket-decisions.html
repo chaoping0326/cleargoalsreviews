@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misfits Market: building a first grocery box that lasts | ClearGoals Reviews</title>
+    <meta name="description" content="Commitment-free organic grocery delivery sounds simple until the first order rots. How to split produce, pasta and small-maker finds across a week.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --dark:#181C20;
+            --dark-mid:#22272D;
+            --teal:#0D9488;
+            --teal-light:#2DD4BF;
+            --teal-pale:#E6F7F4;
+            --coral:#E8725C;
+            --sand:#FAF9F7;
+            --sand-deep:#F0EDE8;
+            --white:#FFF;
+            --warm:#5C6370;
+            --muted:#9CA3AF;
+            --line:#E5E2DC;
+            --shadow:0 4px 16px rgba(24,28,32,0.07);
+            --shadow-lg:0 12px 36px rgba(24,28,32,0.12);
+            --t:all .3s ease;
+        }
+        body {
+            font-family:'Outfit',sans-serif;
+            background:var(--sand);
+            color:var(--warm);
+            line-height:1.9;
+        }
+        h1,h2,h3,h4 { font-family:'Lora',serif; color:var(--dark); }
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+        header {
+            position:sticky;
+            top:0;
+            z-index:999;
+            background:rgba(250,249,247,0.88);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--line);
+        }
+        .nav-wrap { display:flex; justify-content:space-between; align-items:center; height:68px; }
+        .logo {
+            font-family:'Outfit',sans-serif;
+            font-size:21px;
+            font-weight:700;
+            color:var(--dark);
+            text-decoration:none;
+            letter-spacing:-0.3px;
+        }
+        .logo span { color:var(--teal); }
+        .nav-links a {
+            color:var(--warm);
+            text-decoration:none;
+            margin-left:30px;
+            font-size:14px;
+            font-weight:500;
+            transition:var(--t);
+        }
+        .nav-links a:hover { color:var(--teal); }
+        .article-wrap { max-width:780px; margin:64px auto; }
+        .crumb { font-size:13px; color:var(--muted); margin-bottom:22px; }
+        .crumb a { color:var(--muted); text-decoration:none; }
+        .crumb a:hover { color:var(--teal); }
+        .pill {
+            display:inline-block;
+            background:var(--teal-pale);
+            color:var(--teal);
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1.2px;
+            padding:6px 16px;
+            border-radius:30px;
+            margin-bottom:16px;
+        }
+        .article-wrap h1 { font-size:38px; line-height:1.3; margin-bottom:22px; }
+        .standfirst {
+            font-size:17.5px;
+            color:var(--warm);
+            margin-bottom:30px;
+            padding-bottom:26px;
+            border-bottom:1px solid var(--line);
+        }
+        .meta { font-size:13px; color:var(--muted); margin-bottom:30px; }
+        .article-body p { font-size:16.5px; margin-bottom:20px; }
+        .article-body h2 { font-size:27px; margin:44px 0 14px; }
+        .article-body h3 { font-size:20px; margin:30px 0 10px; color:var(--dark); }
+        .article-body ul, .article-body ol { margin:0 0 22px 20px; }
+        .article-body li { margin-bottom:9px; font-size:16px; }
+        .article-body li strong, .article-body p strong { color:var(--dark); }
+        .article-body a:not(.btn-teal) {
+            color:var(--teal);
+            font-weight:600;
+            text-decoration:none;
+            border-bottom:1px solid rgba(13,148,136,0.3);
+        }
+        .article-body a:not(.btn-teal):hover { color:var(--teal-light); }
+        .note {
+            background:var(--teal-pale);
+            border-left:4px solid var(--teal);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .note strong { color:var(--teal); }
+        .note p { margin-bottom:0; }
+        .warn {
+            background:#FFF1EE;
+            border-left:4px solid var(--coral);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .warn strong { color:var(--coral); }
+        .warn p { margin-bottom:0; }
+        .card {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:28px 30px;
+            box-shadow:var(--shadow);
+            margin:28px 0;
+        }
+        .card h3 { margin-top:0; color:var(--teal); }
+        .card p:last-child { margin-bottom:0; }
+        table {
+            width:100%;
+            border-collapse:collapse;
+            margin:26px 0;
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:14px;
+            overflow:hidden;
+            font-size:15px;
+        }
+        th {
+            background:var(--sand-deep);
+            text-align:left;
+            padding:13px 16px;
+            font-family:'Outfit',sans-serif;
+            font-weight:700;
+            font-size:13px;
+            color:var(--dark);
+        }
+        td { padding:13px 16px; border-top:1px solid var(--line); }
+        td b { color:var(--teal); }
+        .verdict {
+            background:var(--dark);
+            border-radius:20px;
+            padding:34px;
+            margin:40px 0;
+        }
+        .verdict h3 { color:#fff; margin-top:0; }
+        .verdict .n {
+            font-family:'Lora',serif;
+            font-size:42px;
+            color:var(--teal-light);
+            margin-bottom:12px;
+        }
+        .verdict p { color:#C6CAD0; margin-bottom:0; font-size:16px; }
+        .verdict p + p { margin-top:12px; }
+        .cta {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:22px;
+            padding:38px 32px;
+            text-align:center;
+            margin:40px 0;
+            box-shadow:var(--shadow-lg);
+        }
+        .cta h3 { margin-top:0; font-size:24px; }
+        .cta p { color:var(--muted); font-size:15px; margin-bottom:22px; }
+        .btn-teal {
+            display:inline-block;
+            background:var(--teal);
+            color:#fff;
+            padding:14px 34px;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:14px;
+            box-shadow:0 4px 16px rgba(13,148,136,0.25);
+            transition:var(--t);
+        }
+        .btn-teal:hover { background:var(--teal-light); transform:translateY(-3px); }
+        footer { background:var(--dark); padding:56px 0 28px; margin-top:80px; }
+        .footer-grid {
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 1fr;
+            gap:40px;
+            margin-bottom:44px;
+        }
+        .footer-col h4 {
+            color:#fff;
+            margin-bottom:16px;
+            font-family:'Outfit',sans-serif;
+            font-size:16px;
+            font-weight:700;
+        }
+        .footer-col p { color:var(--muted); font-size:14px; }
+        .footer-col a {
+            display:block;
+            color:var(--muted);
+            text-decoration:none;
+            margin-bottom:10px;
+            font-size:14px;
+            transition:var(--t);
+        }
+        .footer-col a:hover { color:var(--teal-light); }
+        .copyright {
+            text-align:center;
+            color:#4A4E56;
+            font-size:13px;
+            padding-top:20px;
+            border-top:1px solid rgba(255,255,255,0.06);
+        }
+        @media(max-width:992px) { .footer-grid { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:640px) {
+            .article-wrap h1 { font-size:27px; }
+            .footer-grid { grid-template-columns:1fr; }
+            .nav-links { display:none; }
+            table { font-size:13.5px; }
+            th,td { padding:10px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="../index.html" class="logo">Clear<span>Goals</span></a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">Reviews</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container article-wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Reviews</a> / Misfitsmarket guide</div>
+        <span class="pill">Lifestyle</span>
+        <h1>Misfits Market: building a first grocery box that lasts</h1>
+        <p class="standfirst">The homepage of Misfits Market opens by arguing with the food system rather than with other shops: the food system is broken, you deserve better, and the produce should be sourced for flavour instead of appearances. That framing is the most useful thing on the page, because it tells you what the box is for. This is not a supermarket replacement where you reorder the same twenty items every week. It is a delivery of fresh produce, pasta, pantry goods and small-maker finds that changes with what is available, and the first order decides whether the format works for you or becomes a bin of wilting greens by Thursday.</p>
+        <div class="meta">August 21, 2026 &middot; 7 min read</div>
+
+        <div class="article-body">
+        <h2>Start with the ugly-produce question</h2>
+        <p>The FAQ on the page asks it directly: do you only sell ugly produce. It is the right question to ask first, because the answer sets your expectations for everything else. The shop describes itself as organic groceries that deliver something new, and the page shows produce next to olive oil, pasta and specialty snacks, so the range is visibly wider than misshapen vegetables. Read that FAQ before you order and not after, because a box built for a rescued-vegetable club looks very different from a box built for a week of cooking.</p>
+        <h2>The subscription is the part that removes the risk</h2>
+        <p>The page sells a flexible, commitment-free grocery subscription. Two of those words matter. Flexible means the contents move with the season and with what the buyers found, so you cannot treat a past box as a fixed shopping list. Commitment-free means you are not signing a year away to find out whether the format suits your kitchen. Use that: treat the first delivery as a test of the model rather than as your weekly shop, and decide on the second order using what actually got eaten.</p>
+        <h2>Build the box in three layers</h2>
+        <p>The most common first-order mistake is filling the box with produce, because produce is what the photographs show. Produce is also the part with the shortest clock. A better structure is three layers: a produce layer you will cook within four or five days, a pantry layer of pasta, oil and shelf-stable staples that carries no deadline, and a small-maker layer of the specialty items you would not normally buy in a supermarket. The pantry layer is what makes the delivery feel like a shop; the produce layer is what makes it feel fresh; the small-maker layer is what makes it worth doing at all.</p>
+        <table>
+            <thead><tr><th>Layer</th><th>What the page shows</th><th>How much of a first order</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>Fresh produce</td><td>Leafy greens, seasonal vegetables, fresh fruit</td><td>The part you will cook in the first week, nothing more</td></tr>
+            <tr>
+            <td>Pantry</td><td>Pasta, olive oil, cooking staples</td><td>The ballast: no deadline, no waste if the week goes wrong</td></tr>
+            <tr>
+            <td>Small-maker finds</td><td>Specialty snacks and produced goods from smaller makers</td><td>Two or three items, chosen to test whether you like the curation</td></tr>
+            <tr>
+            <td>Organic range</td><td>The core of the offer, described as organic groceries</td><td>Spread across all three layers rather than concentrated in produce</td></tr>
+            </tbody>
+        </table>
+        <p>Full range and current prices: <a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=fe96Xbrt3FcSpe1Z_azqaxP98F7Rlbz4vJPrSDuwcFr_bVK1Fc2_bb80b93zJq_aG1Po7MIhwaW_b4UuNjU6OmQPLaBtR0gbYD6wBLcJWlQ_c_c&new=https%3A%2F%2Fmisfitsmarket.com" target="_blank" rel="sponsored nofollow noopener">Shop Misfitsmarket</a>.</p>
+        <h2>Where the waste argument earns its place</h2>
+        <p>A section called How we fight food waste sits on the same page as the shopping grid, and it is worth reading as a buying instruction rather than as a mission statement. If a shop is built around absorbing food that would otherwise be lost, its range will be uneven: some weeks there is a lot of one thing, some weeks almost none. The practical response is to plan meals around what arrives instead of ordering ingredients for a recipe you fixed in advance. That one change turns the variable range from an annoyance into the reason the box is cheaper and more interesting than a fixed list.</p>
+        <h2>What the homepage cannot tell you</h2>
+        <p>There are no prices on this page, and no minimum order or delivery window printed next to the subscription pitch. Both are decided in the account and at checkout, which means any budget you set from the homepage is a guess. Set the budget as a range, order once, and read the actual total before deciding how often to repeat. The same applies to the produce itself: the shop promises flavour and quality, not a fixed specification, so judge the second box against the first rather than against a picture.</p>
+        <h2>Six checks before the first delivery</h2>
+        <ul>
+            <li>Read the do-you-only-sell-ugly-produce answer before you build a box.</li>
+            <li>Treat the commitment-free subscription as a trial, not as a replacement for your weekly shop.</li>
+            <li>Cap the produce layer at what you will genuinely cook in five days.</li>
+            <li>Add pasta, oil and staples so a missed cooking night does not cost you the delivery.</li>
+            <li>Pick two or three small-maker items and judge the curation on those.</li>
+            <li>Confirm the delivery window and the total in your account, since the homepage states neither.</li>
+        </ul>
+        <h2>Organic is a range, not a section</h2>
+        <p>The phrase organic groceries that deliver something new is doing more work than it looks. It means the organic claim is attached to the assortment rather than to a single aisle, so you should expect the same standard across produce, pantry and the small-maker shelf instead of choosing between an organic vegetable and a conventional pasta. For a first order that is convenient, because it removes a decision; it also means the interesting comparison is not organic against non-organic, but whether the box as a whole is worth the money against your local shop.</p>
+        <blockquote><p>Order the pantry like you are stocking a kitchen and the produce like you are cooking this week. The box only works when those two are different sizes.</p></blockquote>
+        <h2>The order to do it in</h2>
+        <p>Clear the ugly-produce question, then read the waste section, then build three layers with the produce layer deliberately small. Order once, cook from what arrives rather than from a recipe, and use the commitment-free structure to decide afterwards whether a second delivery is worth it. If the pantry layer is still half full when the next box is due, that is the signal to shrink the order rather than to cancel the idea.</p>
+        <div class="cta">
+            <p><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=fe96Xbrt3FcSpe1Z_azqaxP98F7Rlbz4vJPrSDuwcFr_bVK1Fc2_bb80b93zJq_aG1Po7MIhwaW_b4UuNjU6OmQPLaBtR0gbYD6wBLcJWlQ_c_c&new=https%3A%2F%2Fmisfitsmarket.com" target="_blank" rel="sponsored nofollow noopener">Shop Misfits Market</a></p>
+        </div>
+        <p>Prices, delivery windows and subscription terms are set in your account and at checkout rather than on the homepage; check the current figures there before your first delivery.</p>
+        <p style="font-size:13px;color:#888;">Misfitsmarket 的內容與價格以官網即時顯示為準（<a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=fe96Xbrt3FcSpe1Z_azqaxP98F7Rlbz4vJPrSDuwcFr_bVK1Fc2_bb80b93zJq_aG1Po7MIhwaW_b4UuNjU6OmQPLaBtR0gbYD6wBLcJWlQ_c_c&new=https%3A%2F%2Fmisfitsmarket.com" target="_blank" rel="sponsored nofollow noopener">官網</a>）。本站部分連結為聯盟連結，成交時我們可能獲得佣金，不影響你支付的價格。</p>
+        </div>
+    </main>
+
+<footer id="privacy">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ClearGoals Reviews</h4>
+                    <p>Independent product review site making buying decisions simpler. Real testing, honest verdicts, zero bias.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <a href="../index.html#guides">Tech &amp; Gadgets</a>
+                    <a href="../index.html#guides">Home &amp; Kitchen</a>
+                    <a href="../index.html#guides">Fitness &amp; Lifestyle</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#guides">All Reviews</a>
+                    <a href="../index.html#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2026 ClearGoals Reviews. All Rights Reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

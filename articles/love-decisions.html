@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spot pet insurance: what the three buckets cover | ClearGoals Reviews</title>
+    <meta name="description" content="Illness, accidents and optional preventive care: how a Spot plan is built, what it reimburses, and which rules decide whether the policy is worth its premium.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --dark:#181C20;
+            --dark-mid:#22272D;
+            --teal:#0D9488;
+            --teal-light:#2DD4BF;
+            --teal-pale:#E6F7F4;
+            --coral:#E8725C;
+            --sand:#FAF9F7;
+            --sand-deep:#F0EDE8;
+            --white:#FFF;
+            --warm:#5C6370;
+            --muted:#9CA3AF;
+            --line:#E5E2DC;
+            --shadow:0 4px 16px rgba(24,28,32,0.07);
+            --shadow-lg:0 12px 36px rgba(24,28,32,0.12);
+            --t:all .3s ease;
+        }
+        body {
+            font-family:'Outfit',sans-serif;
+            background:var(--sand);
+            color:var(--warm);
+            line-height:1.9;
+        }
+        h1,h2,h3,h4 { font-family:'Lora',serif; color:var(--dark); }
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+        header {
+            position:sticky;
+            top:0;
+            z-index:999;
+            background:rgba(250,249,247,0.88);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--line);
+        }
+        .nav-wrap { display:flex; justify-content:space-between; align-items:center; height:68px; }
+        .logo {
+            font-family:'Outfit',sans-serif;
+            font-size:21px;
+            font-weight:700;
+            color:var(--dark);
+            text-decoration:none;
+            letter-spacing:-0.3px;
+        }
+        .logo span { color:var(--teal); }
+        .nav-links a {
+            color:var(--warm);
+            text-decoration:none;
+            margin-left:30px;
+            font-size:14px;
+            font-weight:500;
+            transition:var(--t);
+        }
+        .nav-links a:hover { color:var(--teal); }
+        .article-wrap { max-width:780px; margin:64px auto; }
+        .crumb { font-size:13px; color:var(--muted); margin-bottom:22px; }
+        .crumb a { color:var(--muted); text-decoration:none; }
+        .crumb a:hover { color:var(--teal); }
+        .pill {
+            display:inline-block;
+            background:var(--teal-pale);
+            color:var(--teal);
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1.2px;
+            padding:6px 16px;
+            border-radius:30px;
+            margin-bottom:16px;
+        }
+        .article-wrap h1 { font-size:38px; line-height:1.3; margin-bottom:22px; }
+        .standfirst {
+            font-size:17.5px;
+            color:var(--warm);
+            margin-bottom:30px;
+            padding-bottom:26px;
+            border-bottom:1px solid var(--line);
+        }
+        .meta { font-size:13px; color:var(--muted); margin-bottom:30px; }
+        .article-body p { font-size:16.5px; margin-bottom:20px; }
+        .article-body h2 { font-size:27px; margin:44px 0 14px; }
+        .article-body h3 { font-size:20px; margin:30px 0 10px; color:var(--dark); }
+        .article-body ul, .article-body ol { margin:0 0 22px 20px; }
+        .article-body li { margin-bottom:9px; font-size:16px; }
+        .article-body li strong, .article-body p strong { color:var(--dark); }
+        .article-body a:not(.btn-teal) {
+            color:var(--teal);
+            font-weight:600;
+            text-decoration:none;
+            border-bottom:1px solid rgba(13,148,136,0.3);
+        }
+        .article-body a:not(.btn-teal):hover { color:var(--teal-light); }
+        .note {
+            background:var(--teal-pale);
+            border-left:4px solid var(--teal);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .note strong { color:var(--teal); }
+        .note p { margin-bottom:0; }
+        .warn {
+            background:#FFF1EE;
+            border-left:4px solid var(--coral);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .warn strong { color:var(--coral); }
+        .warn p { margin-bottom:0; }
+        .card {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:28px 30px;
+            box-shadow:var(--shadow);
+            margin:28px 0;
+        }
+        .card h3 { margin-top:0; color:var(--teal); }
+        .card p:last-child { margin-bottom:0; }
+        table {
+            width:100%;
+            border-collapse:collapse;
+            margin:26px 0;
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:14px;
+            overflow:hidden;
+            font-size:15px;
+        }
+        th {
+            background:var(--sand-deep);
+            text-align:left;
+            padding:13px 16px;
+            font-family:'Outfit',sans-serif;
+            font-weight:700;
+            font-size:13px;
+            color:var(--dark);
+        }
+        td { padding:13px 16px; border-top:1px solid var(--line); }
+        td b { color:var(--teal); }
+        .verdict {
+            background:var(--dark);
+            border-radius:20px;
+            padding:34px;
+            margin:40px 0;
+        }
+        .verdict h3 { color:#fff; margin-top:0; }
+        .verdict .n {
+            font-family:'Lora',serif;
+            font-size:42px;
+            color:var(--teal-light);
+            margin-bottom:12px;
+        }
+        .verdict p { color:#C6CAD0; margin-bottom:0; font-size:16px; }
+        .verdict p + p { margin-top:12px; }
+        .cta {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:22px;
+            padding:38px 32px;
+            text-align:center;
+            margin:40px 0;
+            box-shadow:var(--shadow-lg);
+        }
+        .cta h3 { margin-top:0; font-size:24px; }
+        .cta p { color:var(--muted); font-size:15px; margin-bottom:22px; }
+        .btn-teal {
+            display:inline-block;
+            background:var(--teal);
+            color:#fff;
+            padding:14px 34px;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:14px;
+            box-shadow:0 4px 16px rgba(13,148,136,0.25);
+            transition:var(--t);
+        }
+        .btn-teal:hover { background:var(--teal-light); transform:translateY(-3px); }
+        footer { background:var(--dark); padding:56px 0 28px; margin-top:80px; }
+        .footer-grid {
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 1fr;
+            gap:40px;
+            margin-bottom:44px;
+        }
+        .footer-col h4 {
+            color:#fff;
+            margin-bottom:16px;
+            font-family:'Outfit',sans-serif;
+            font-size:16px;
+            font-weight:700;
+        }
+        .footer-col p { color:var(--muted); font-size:14px; }
+        .footer-col a {
+            display:block;
+            color:var(--muted);
+            text-decoration:none;
+            margin-bottom:10px;
+            font-size:14px;
+            transition:var(--t);
+        }
+        .footer-col a:hover { color:var(--teal-light); }
+        .copyright {
+            text-align:center;
+            color:#4A4E56;
+            font-size:13px;
+            padding-top:20px;
+            border-top:1px solid rgba(255,255,255,0.06);
+        }
+        @media(max-width:992px) { .footer-grid { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:640px) {
+            .article-wrap h1 { font-size:27px; }
+            .footer-grid { grid-template-columns:1fr; }
+            .nav-links { display:none; }
+            table { font-size:13.5px; }
+            th,td { padding:10px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="../index.html" class="logo">Clear<span>Goals</span></a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">Reviews</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container article-wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Reviews</a> / Love guide</div>
+        <span class="pill">Pet Supplies</span>
+        <h1>Spot pet insurance: what the three buckets cover</h1>
+        <p class="standfirst">Three tabs sit at the top of the Spot page: illness, accidents and preventive care. Most people read them as three products. They are one policy with one reimbursement rate, one annual limit and one set of exclusions, and the tabs simply sort the bills you might one day hand over. Reading the page in that order - what is covered, how the money comes back, what the rules are - takes about ten minutes and answers the question that marketing copy usually avoids: is this a plan for a healthy young dog, or for the year something goes wrong at two in the morning.</p>
+        <div class="meta">June 10, 2026 &middot; 7 min read</div>
+
+        <div class="article-body">
+        <h2>Three buckets, one policy</h2>
+        <table>
+            <thead><tr><th>Bucket</th><th>What the page lists</th><th>What it means in practice</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>Illness</td><td>Skin, eye and ear infections, surgery and hospitalization, hereditary and congenital conditions, exam fees and lab tests, infectious and parasite-borne disease, alternative therapies</td><td>the slow, expensive, non-emergency bills that add up over a year</td></tr>
+            <tr>
+            <td>Accidents</td><td>Swallowed objects and toxins, poison control consultation fees, emergencies and hospitalizations, medical supplies, alternative therapies</td><td>the single large bill that arrives without warning</td></tr>
+            <tr>
+            <td>Preventive care</td><td>Vaccines and titer tests, flea and heartworm prevention, heartworm and FeLV screening</td><td>routine costs, paid as an add-on rather than built into the base plan</td></tr>
+            </tbody>
+        </table>
+        <p>Full range and current prices: <a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=9b545yJBUYEVbafx2XIdefNcS_a0UdRIIoA2bKPwi_aMeVwtEoCqyarf85Ex95xt2KmO2bdF1PqmwoeZUQLAHiglUNxYw3IYl9anC1PA_c_c&new=https%3A%2F%2Fspotpet.com%2Fget-them-covered%2F" target="_blank" rel="sponsored nofollow noopener">Shop Love</a>.</p>
+        <h2>How the money comes back</h2>
+        <p>The mechanics are on the page and they are simple. Visit any vet in the United States or Canada, submit the claim through the app, and get reimbursed for up to 90 percent of the covered bill, usually within a few days. Three details in that sentence matter. The first is any vet - there is no network to stay inside, which is the difference between a policy that works on a Sunday night and one that works only at listed clinics. The second is up to 90 percent, so the actual rate is a number you choose when you build the quote. The third is covered: the reimbursement applies to eligible expenses, and the excluded lines are the ones worth reading twice.</p>
+        <h2>The rules that decide whether it is worth it</h2>
+        <p>Five lines on the page do more work than the feature list. There is no lifetime cap for illness or accident claims, so a single bad year does not exhaust the policy. There is no upper age limit for coverage or enrolment, which is unusual and useful for an older pet. Enrolment opens at eight weeks, and the page advises insuring young, before a pre-existing condition exists. No pre-requisite vet exam is needed to enrol. And microchip implantation is covered in the base plans, with dental illness cover included at no extra cost. Together these make the plan friendlier to a new puppy or a rescue than to a ten-year-old cat with a known condition.</p>
+        <h2>Preventive care is a second purchase</h2>
+        <p>Preventive care is not part of the base plan. It is added to the policy at an additional cost, and it reimburses routine services up to a predetermined amount - vaccines, wellness exams, the annual items that are predictable. Whether that add-on pays depends on arithmetic you can do yourself: add up a year of routine visits for your pet, compare it with the extra premium plus the cap, and decide. For a puppy in its first year with a full vaccine schedule the add-on usually has something to reimburse. For an indoor cat with one annual visit, the base plan plus a savings account may do the same job.</p>
+        <h2>The multi-pet calculation</h2>
+        <p>Households with more than one animal get a 10 percent discount on every pet enrolled after the first. That changes the order of enrolment but not the logic: insure the pet that would generate the largest bill first, then the others. It also makes a single policy with several pets cheaper than several separate policies bought at different times, provided the pets are enrolled under the same account. The discount applies to the premium, not to the coverage, so it does not change what is reimbursable - it only changes what you pay to get there.</p>
+        <h2>What the page does not price</h2>
+        <p>There is no premium anywhere on the page, because the number depends on species, age, breed and location. That is normal for pet insurance and it is also the part most buyers get wrong: they compare marketing sites instead of quotes. The only useful comparison is two quotes for the same animal with the same reimbursement rate, the same deductible and the same annual limit. Anything else compares a cheap plan with a generous one and calls it a saving. The page also prints a 30-day money-back guarantee: if the policy is cancelled within the first 30 days, the premium is refunded in full, which is the window to read the actual policy document.</p>
+        <h2>Five questions before you enrol</h2>
+        <ul>
+            <li>What is the reimbursement rate on the quote, and what deductible sits in front of it?</li>
+            <li>Is the annual limit per condition or per year, and does anything reset it?</li>
+            <li>Which of your pet's likely costs are in the excluded lines rather than the covered ones?</li>
+            <li>Does the preventive add-on cost less than the routine care it reimburses in a year?</li>
+            <li>If the pet is older or has a known condition, what does the policy do with pre-existing conditions?</li>
+        </ul>
+        <blockquote><p>A pet policy is not judged by the length of the covered list but by the size of the bill it refuses to pay.</p></blockquote>
+        <h2>A short reading order</h2>
+        <p>Start with the three buckets and check that the conditions your pet is actually prone to appear inside them. Then read the reimbursement rate, the deductible and the annual limit, because those three numbers turn a covered bill into a cheque. Then decide about preventive care as a separate purchase with its own arithmetic. Then get a quote for your animal rather than reading a general page, and compare it with one other quote built on the same terms. The thirty-day window is the last checkpoint: if the policy document contradicts the page, that is the month to walk away.</p>
+        <div class="cta">
+            <p><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=9b545yJBUYEVbafx2XIdefNcS_a0UdRIIoA2bKPwi_aMeVwtEoCqyarf85Ex95xt2KmO2bdF1PqmwoeZUQLAHiglUNxYw3IYl9anC1PA_c_c&new=https%3A%2F%2Fspotpet.com%2Fget-them-covered%2F" target="_blank" rel="sponsored nofollow noopener">Shop Spot</a></p>
+        </div>
+        <p>Coverage details, the multi-pet discount and the money-back window are as stated on the page; premiums only appear in a quote, so the figures shown when you build one are the ones that apply.</p>
+        <p style="font-size:13px;color:#888;">Love 的內容與價格以官網即時顯示為準（<a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=9b545yJBUYEVbafx2XIdefNcS_a0UdRIIoA2bKPwi_aMeVwtEoCqyarf85Ex95xt2KmO2bdF1PqmwoeZUQLAHiglUNxYw3IYl9anC1PA_c_c&new=https%3A%2F%2Fspotpet.com%2Fget-them-covered%2F" target="_blank" rel="sponsored nofollow noopener">官網</a>）。本站部分連結為聯盟連結，成交時我們可能獲得佣金，不影響你支付的價格。</p>
+        </div>
+    </main>
+
+<footer id="privacy">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ClearGoals Reviews</h4>
+                    <p>Independent product review site making buying decisions simpler. Real testing, honest verdicts, zero bias.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <a href="../index.html#guides">Tech &amp; Gadgets</a>
+                    <a href="../index.html#guides">Home &amp; Kitchen</a>
+                    <a href="../index.html#guides">Fitness &amp; Lifestyle</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#guides">All Reviews</a>
+                    <a href="../index.html#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2026 ClearGoals Reviews. All Rights Reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

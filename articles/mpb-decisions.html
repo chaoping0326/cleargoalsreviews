@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPB: buy, sell or trade is three different decisions | ClearGoals Reviews</title>
+    <meta name="description" content="The page offers three routes into the same catalogue: buy a listed item, sell your own, or trade it against a purchase. Choosing the right one is the saving.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --dark:#181C20;
+            --dark-mid:#22272D;
+            --teal:#0D9488;
+            --teal-light:#2DD4BF;
+            --teal-pale:#E6F7F4;
+            --coral:#E8725C;
+            --sand:#FAF9F7;
+            --sand-deep:#F0EDE8;
+            --white:#FFF;
+            --warm:#5C6370;
+            --muted:#9CA3AF;
+            --line:#E5E2DC;
+            --shadow:0 4px 16px rgba(24,28,32,0.07);
+            --shadow-lg:0 12px 36px rgba(24,28,32,0.12);
+            --t:all .3s ease;
+        }
+        body {
+            font-family:'Outfit',sans-serif;
+            background:var(--sand);
+            color:var(--warm);
+            line-height:1.9;
+        }
+        h1,h2,h3,h4 { font-family:'Lora',serif; color:var(--dark); }
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+        header {
+            position:sticky;
+            top:0;
+            z-index:999;
+            background:rgba(250,249,247,0.88);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--line);
+        }
+        .nav-wrap { display:flex; justify-content:space-between; align-items:center; height:68px; }
+        .logo {
+            font-family:'Outfit',sans-serif;
+            font-size:21px;
+            font-weight:700;
+            color:var(--dark);
+            text-decoration:none;
+            letter-spacing:-0.3px;
+        }
+        .logo span { color:var(--teal); }
+        .nav-links a {
+            color:var(--warm);
+            text-decoration:none;
+            margin-left:30px;
+            font-size:14px;
+            font-weight:500;
+            transition:var(--t);
+        }
+        .nav-links a:hover { color:var(--teal); }
+        .article-wrap { max-width:780px; margin:64px auto; }
+        .crumb { font-size:13px; color:var(--muted); margin-bottom:22px; }
+        .crumb a { color:var(--muted); text-decoration:none; }
+        .crumb a:hover { color:var(--teal); }
+        .pill {
+            display:inline-block;
+            background:var(--teal-pale);
+            color:var(--teal);
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1.2px;
+            padding:6px 16px;
+            border-radius:30px;
+            margin-bottom:16px;
+        }
+        .article-wrap h1 { font-size:38px; line-height:1.3; margin-bottom:22px; }
+        .standfirst {
+            font-size:17.5px;
+            color:var(--warm);
+            margin-bottom:30px;
+            padding-bottom:26px;
+            border-bottom:1px solid var(--line);
+        }
+        .meta { font-size:13px; color:var(--muted); margin-bottom:30px; }
+        .article-body p { font-size:16.5px; margin-bottom:20px; }
+        .article-body h2 { font-size:27px; margin:44px 0 14px; }
+        .article-body h3 { font-size:20px; margin:30px 0 10px; color:var(--dark); }
+        .article-body ul, .article-body ol { margin:0 0 22px 20px; }
+        .article-body li { margin-bottom:9px; font-size:16px; }
+        .article-body li strong, .article-body p strong { color:var(--dark); }
+        .article-body a:not(.btn-teal) {
+            color:var(--teal);
+            font-weight:600;
+            text-decoration:none;
+            border-bottom:1px solid rgba(13,148,136,0.3);
+        }
+        .article-body a:not(.btn-teal):hover { color:var(--teal-light); }
+        .note {
+            background:var(--teal-pale);
+            border-left:4px solid var(--teal);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .note strong { color:var(--teal); }
+        .note p { margin-bottom:0; }
+        .warn {
+            background:#FFF1EE;
+            border-left:4px solid var(--coral);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .warn strong { color:var(--coral); }
+        .warn p { margin-bottom:0; }
+        .card {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:28px 30px;
+            box-shadow:var(--shadow);
+            margin:28px 0;
+        }
+        .card h3 { margin-top:0; color:var(--teal); }
+        .card p:last-child { margin-bottom:0; }
+        table {
+            width:100%;
+            border-collapse:collapse;
+            margin:26px 0;
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:14px;
+            overflow:hidden;
+            font-size:15px;
+        }
+        th {
+            background:var(--sand-deep);
+            text-align:left;
+            padding:13px 16px;
+            font-family:'Outfit',sans-serif;
+            font-weight:700;
+            font-size:13px;
+            color:var(--dark);
+        }
+        td { padding:13px 16px; border-top:1px solid var(--line); }
+        td b { color:var(--teal); }
+        .verdict {
+            background:var(--dark);
+            border-radius:20px;
+            padding:34px;
+            margin:40px 0;
+        }
+        .verdict h3 { color:#fff; margin-top:0; }
+        .verdict .n {
+            font-family:'Lora',serif;
+            font-size:42px;
+            color:var(--teal-light);
+            margin-bottom:12px;
+        }
+        .verdict p { color:#C6CAD0; margin-bottom:0; font-size:16px; }
+        .verdict p + p { margin-top:12px; }
+        .cta {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:22px;
+            padding:38px 32px;
+            text-align:center;
+            margin:40px 0;
+            box-shadow:var(--shadow-lg);
+        }
+        .cta h3 { margin-top:0; font-size:24px; }
+        .cta p { color:var(--muted); font-size:15px; margin-bottom:22px; }
+        .btn-teal {
+            display:inline-block;
+            background:var(--teal);
+            color:#fff;
+            padding:14px 34px;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:14px;
+            box-shadow:0 4px 16px rgba(13,148,136,0.25);
+            transition:var(--t);
+        }
+        .btn-teal:hover { background:var(--teal-light); transform:translateY(-3px); }
+        footer { background:var(--dark); padding:56px 0 28px; margin-top:80px; }
+        .footer-grid {
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 1fr;
+            gap:40px;
+            margin-bottom:44px;
+        }
+        .footer-col h4 {
+            color:#fff;
+            margin-bottom:16px;
+            font-family:'Outfit',sans-serif;
+            font-size:16px;
+            font-weight:700;
+        }
+        .footer-col p { color:var(--muted); font-size:14px; }
+        .footer-col a {
+            display:block;
+            color:var(--muted);
+            text-decoration:none;
+            margin-bottom:10px;
+            font-size:14px;
+            transition:var(--t);
+        }
+        .footer-col a:hover { color:var(--teal-light); }
+        .copyright {
+            text-align:center;
+            color:#4A4E56;
+            font-size:13px;
+            padding-top:20px;
+            border-top:1px solid rgba(255,255,255,0.06);
+        }
+        @media(max-width:992px) { .footer-grid { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:640px) {
+            .article-wrap h1 { font-size:27px; }
+            .footer-grid { grid-template-columns:1fr; }
+            .nav-links { display:none; }
+            table { font-size:13.5px; }
+            th,td { padding:10px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="../index.html" class="logo">Clear<span>Goals</span></a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">Reviews</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container article-wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Reviews</a> / Mpb guide</div>
+        <span class="pill">Lifestyle</span>
+        <h1>MPB: buy, sell or trade is three different decisions</h1>
+        <p class="standfirst">Most shops ask you one question: what do you want to buy. MPB asks three, and it puts them in its own title — buy, sell or trade. That changes the arithmetic of every visit. A listed item carries a price of its own, and the page shows a spread rather than a single figure: the items on it currently run from around $61 up to $1,239, with plenty in the low hundreds. Wide spreads on a marketplace are usually a sign that the number is attached to the individual listing rather than to a category, which means the only useful comparison is between two specific listings, not between two categories.</p>
+        <div class="meta">August 19, 2026 &middot; 7 min read</div>
+
+        <div class="article-body">
+        <h2>Read the page as an inventory, not a catalogue</h2>
+        <p>The homepage is organised by recency. Just added is the first block, described as the hottest items to hit the platform, and it is the block that tells you how fast stock moves. If you are waiting for a particular item, that block is where you should look first, because a marketplace like this gets one of a thing, not a shelf of it. The habit worth building is a two-minute check of Just added before you search, since the listing you want may already be there at a better price than the one you were about to settle for.</p>
+        <h2>Buying: compare two listings, not two prices</h2>
+        <p>A spread from $61 to $1,239 on one page is not a range you can shop in. It is the shape of a catalogue in which a small accessory and a serious body sit side by side. Before you compare, reduce the comparison to the same thing: same model, same included parts, same condition description in the listing. The listings themselves carry what you need; the homepage does not. Sorting by price without opening the listings is the fastest way to conclude that a marketplace is expensive when it is only varied. The same logic applies to the accessories that come with an item: a body sold with a battery and a charger is not competing with a body sold alone, even when the two prices look close.</p>
+        <h2>Selling: the alternative to a part-exchange</h2>
+        <p>The sell route exists for people who have something to move, and it is the route that gets skipped because it involves a second process. Read it before you browse, not after. If you are buying and you own something comparable, the question is not what your item is worth on its own but what the gap between the two is. That gap is the real price of the upgrade. Buyers who check the sell route first regularly discover that the item they were about to buy is affordable because their old one covers most of it.</p>
+        <h2>Trading: one transaction instead of two</h2>
+        <p>A trade collapses two processes into one: you hand over an item and take another. The page offers it as a third route alongside buying and selling, and the argument for it is administrative rather than financial. You do not list, you do not wait for a buyer, and you do not ship twice. The argument against it is that you accept whatever the trade values your item at rather than testing the open market. On a $159 item that difference is noise; on a $984 one it is the whole decision, and it is worth pricing your own item separately before you accept a trade.</p>
+        <table>
+            <thead><tr><th>Route</th><th>What the page shows</th><th>What to check before choosing it</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>Buy</td><td>Listings priced individually, from about $61 to $1,239</td><td>Open the listing: the price belongs to one item, not to a category</td></tr>
+            <tr>
+            <td>Sell</td><td>The second half of the buy, sell or trade promise</td><td>Get your own item valued before you pick the upgrade</td></tr>
+            <tr>
+            <td>Trade</td><td>A single transaction that replaces a purchase and a sale</td><td>Compare the trade value against what selling separately would net</td></tr>
+            <tr>
+            <td>Just added</td><td>The newest listings on the platform</td><td>Check it before searching; stock arrives one item at a time</td></tr>
+            <tr>
+            <td>Stories</td><td>News and reviews, separate from the catalogue</td><td>Read for background, never as a price signal</td></tr>
+            </tbody>
+        </table>
+        <p>Full range and current prices: <a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=dcd6X6ZSMlbyfUxrgluGphoob1Q_b5RJrGsZLFdCQuZFfihsfEoVFepYyCQh5Il69n3Yytn3P8huVL6xg5qKAczcpGu_aPzsu30liXSQ_c_c&new=https%3A%2F%2Fmpb.com" target="_blank" rel="sponsored nofollow noopener">Shop Mpb</a>.</p>
+        <h2>The magazine is not the market</h2>
+        <p>Latest stories and the newsletter line that promises news and reviews are editorial, and they sit on the same page as the listings without being part of them. That is useful if you treat them as context — what is worth owning, what a model is for — and misleading if you let them set your budget. A review cannot tell you what a specific listing costs, and the listing cannot tell you whether the model suits you. Both halves are on the page because you need both, in that order: decide the model from the editorial, then price it from the listing. The newsletter is the same transaction — it keeps you informed about what is arriving, which matters on a platform where waiting a week for the right listing is often cheaper than buying the wrong one today.</p>
+        <h2>Six steps before you commit</h2>
+        <ul>
+            <li>Decide which of the three routes you are on: buy, sell or trade.</li>
+            <li>Check Just added before you search, because stock is one item deep.</li>
+            <li>Open the individual listing rather than trusting the price range on the homepage.</li>
+            <li>Match like with like: same model, same included parts, same stated condition.</li>
+            <li>Value your own item before accepting a trade figure on anything expensive.</li>
+            <li>Read the listed price and the included accessories together, since both move the total.</li>
+        </ul>
+        <blockquote><p>On a marketplace, the price is a property of the listing. Treat the homepage range as a map of the catalogue, not as a quote.</p></blockquote>
+        <h2>The sequence that saves the most</h2>
+        <p>Start with the route rather than the product. If you have gear to move, look at sell and trade first, because the figure you get changes what you can afford. Then check Just added, then open listings one at a time until you find the item that matches your model, your parts and your condition tolerance. Only then compare prices, and only between listings that describe the same thing. Done in that order, the three-way choice at the top of the page stops being marketing and becomes the thing that decides the number at the bottom.</p>
+        <div class="cta">
+            <p><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=dcd6X6ZSMlbyfUxrgluGphoob1Q_b5RJrGsZLFdCQuZFfihsfEoVFepYyCQh5Il69n3Yytn3P8huVL6xg5qKAczcpGu_aPzsu30liXSQ_c_c&new=https%3A%2F%2Fmpb.com" target="_blank" rel="sponsored nofollow noopener">Shop MPB</a></p>
+        </div>
+        <p>Listings, prices and trade values change as items move through the platform; the figures shown on the individual listing at the time you order are the ones that apply.</p>
+        <p style="font-size:13px;color:#888;">Mpb 的內容與價格以官網即時顯示為準（<a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=dcd6X6ZSMlbyfUxrgluGphoob1Q_b5RJrGsZLFdCQuZFfihsfEoVFepYyCQh5Il69n3Yytn3P8huVL6xg5qKAczcpGu_aPzsu30liXSQ_c_c&new=https%3A%2F%2Fmpb.com" target="_blank" rel="sponsored nofollow noopener">官網</a>）。本站部分連結為聯盟連結，成交時我們可能獲得佣金，不影響你支付的價格。</p>
+        </div>
+    </main>
+
+<footer id="privacy">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ClearGoals Reviews</h4>
+                    <p>Independent product review site making buying decisions simpler. Real testing, honest verdicts, zero bias.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <a href="../index.html#guides">Tech &amp; Gadgets</a>
+                    <a href="../index.html#guides">Home &amp; Kitchen</a>
+                    <a href="../index.html#guides">Fitness &amp; Lifestyle</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#guides">All Reviews</a>
+                    <a href="../index.html#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2026 ClearGoals Reviews. All Rights Reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

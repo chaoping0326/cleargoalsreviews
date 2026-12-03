@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Four Johnnie-O Shackets, Four Different Jobs: Which One You Actually Need | ClearGoals Reviews</title>
+    <meta name="description" content="Sherpa Lined $368, Jersey Hooded $218, Brushed Shammy $188, Stowe Quilt $168: a use-case comparison of Johnnie-O's four shackets, with a decision table and the two pairings that make no sense.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --dark:#181C20; --dark-mid:#22272D; --teal:#0D9488; --teal-light:#2DD4BF;
+            --teal-pale:#E6F7F4; --coral:#E8725C; --sand:#FAF9F7; --sand-deep:#F0EDE8;
+            --white:#FFF; --warm:#5C6370; --muted:#9CA3AF; --line:#E5E2DC;
+            --shadow:0 4px 16px rgba(24,28,32,0.07); --shadow-lg:0 12px 36px rgba(24,28,32,0.12);
+            --t:all .3s ease;
+        }
+        body { font-family:'Outfit',sans-serif; background:var(--sand); color:var(--warm); line-height:1.9; }
+        h1,h2,h3,h4 { font-family:'Lora',serif; color:var(--dark); }
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+        header { position:sticky; top:0; z-index:999; background:rgba(250,249,247,0.88); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+        .nav-wrap { display:flex; justify-content:space-between; align-items:center; height:68px; }
+        .logo { font-family:'Outfit',sans-serif; font-size:21px; font-weight:700; color:var(--dark); text-decoration:none; letter-spacing:-0.3px; }
+        .logo span { color:var(--teal); }
+        .nav-links a { color:var(--warm); text-decoration:none; margin-left:30px; font-size:14px; font-weight:500; transition:var(--t); }
+        .nav-links a:hover { color:var(--teal); }
+        .article-wrap { max-width:780px; margin:64px auto; }
+        .crumb { font-size:13px; color:var(--muted); margin-bottom:22px; }
+        .crumb a { color:var(--muted); text-decoration:none; }
+        .crumb a:hover { color:var(--teal); }
+        .pill { display:inline-block; background:var(--teal-pale); color:var(--teal); font-size:12px; font-weight:700;
+            text-transform:uppercase; letter-spacing:1.2px; padding:6px 16px; border-radius:30px; margin-bottom:16px; }
+        .article-wrap h1 { font-size:38px; line-height:1.3; margin-bottom:22px; }
+        .standfirst { font-size:17.5px; color:var(--warm); margin-bottom:30px; padding-bottom:26px; border-bottom:1px solid var(--line); }
+        .meta { font-size:13px; color:var(--muted); margin-bottom:30px; }
+        .article-body p { font-size:16.5px; margin-bottom:20px; }
+        .article-body h2 { font-size:27px; margin:44px 0 14px; }
+        .article-body h3 { font-size:20px; margin:30px 0 10px; color:var(--dark); }
+        .article-body ul, .article-body ol { margin:0 0 22px 20px; }
+        .article-body li { margin-bottom:9px; font-size:16px; }
+        .article-body li strong, .article-body p strong { color:var(--dark); }
+        .article-body a:not(.btn-teal) { color:var(--teal); font-weight:600; text-decoration:none; border-bottom:1px solid rgba(13,148,136,0.3); }
+        .article-body a:not(.btn-teal):hover { color:var(--teal-light); }
+        .note { background:var(--teal-pale); border-left:4px solid var(--teal); border-radius:0 14px 14px 0; padding:20px 24px; margin:26px 0; }
+        .note strong { color:var(--teal); }
+        .note p { margin-bottom:0; }
+        .warn { background:#FFF1EE; border-left:4px solid var(--coral); border-radius:0 14px 14px 0; padding:20px 24px; margin:26px 0; }
+        .warn strong { color:var(--coral); }
+        .warn p { margin-bottom:0; }
+        .card { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:28px 30px; box-shadow:var(--shadow); margin:28px 0; }
+        .card h3 { margin-top:0; color:var(--teal); }
+        .steps { counter-reset:s; list-style:none; margin:0 0 22px; }
+        .steps li { counter-increment:s; position:relative; padding-left:44px; margin-bottom:16px; font-size:16px; }
+        .steps li::before { content:counter(s); position:absolute; left:0; top:0; width:30px; height:30px; border-radius:50%;
+            background:var(--teal); color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; }
+        table { width:100%; border-collapse:collapse; margin:26px 0; background:var(--white); border:1px solid var(--line); border-radius:14px; overflow:hidden; font-size:15px; }
+        th { background:var(--sand-deep); text-align:left; padding:13px 16px; font-family:'Outfit',sans-serif; font-weight:700; font-size:13px; color:var(--dark); }
+        td { padding:13px 16px; border-top:1px solid var(--line); }
+        td b { color:var(--teal); }
+        .verdict { background:var(--dark); border-radius:20px; padding:34px; margin:40px 0; }
+        .verdict h3 { color:#fff; margin-top:0; }
+        .verdict .n { font-family:'Lora',serif; font-size:42px; color:var(--teal-light); margin-bottom:12px; }
+        .verdict p { color:#C6CAD0; margin-bottom:0; font-size:16px; }
+        .verdict p + p { margin-top:12px; }
+        .cta { background:var(--white); border:1px solid var(--line); border-radius:22px; padding:38px 32px; text-align:center; margin:40px 0; box-shadow:var(--shadow-lg); }
+        .cta h3 { margin-top:0; font-size:24px; }
+        .cta p { color:var(--muted); font-size:15px; margin-bottom:22px; }
+        .btn-teal { display:inline-block; background:var(--teal); color:#fff; padding:14px 34px; border-radius:40px;
+            text-decoration:none; font-weight:600; font-size:14px; box-shadow:0 4px 16px rgba(13,148,136,0.25); transition:var(--t); }
+        .btn-teal:hover { background:var(--teal-light); transform:translateY(-3px); }
+        footer { background:var(--dark); padding:56px 0 28px; margin-top:80px; }
+        .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:44px; }
+        .footer-col h4 { color:#fff; margin-bottom:16px; font-family:'Outfit',sans-serif; font-size:16px; font-weight:700; }
+        .footer-col p { color:var(--muted); font-size:14px; }
+        .footer-col a { display:block; color:var(--muted); text-decoration:none; margin-bottom:10px; font-size:14px; transition:var(--t); }
+        .footer-col a:hover { color:var(--teal-light); }
+        .copyright { text-align:center; color:#4A4E56; font-size:13px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.06); }
+        @media(max-width:992px) { .footer-grid { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:640px) { .article-wrap h1 { font-size:27px; } .footer-grid { grid-template-columns:1fr; } .nav-links { display:none; } table { font-size:13.5px; } th,td { padding:10px 12px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="../index.html" class="logo">Clear<span>Goals</span></a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">Reviews</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container article-wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Reviews</a> / Johnnie-O shackets</div>
+        <span class="pill">Buying Decision</span>
+        <h1>Four Johnnie-O Shackets, Four Different Jobs: Which One You Actually Need</h1>
+        <p class="standfirst">Sherpa Lined $368, Jersey Hooded $218, Brushed Shammy $188, Stowe Quilt $168. It looks like one product in four quality tiers. It is not: it is four different jobs, and the $200 spread is a spread in warmth and role, not in how well the thing is made. Name the job and the choice stops being difficult.</p>
+        <div class="meta">October 30, 2026 &middot; 6 min read &middot; Prices checked on Johnnie-O's own product pages</div>
+
+        <div class="article-body">
+            <p>A shacket is a shirt cut with jacket intent, and that ambiguity is why people stall on the product page. Johnnie-O's lineup makes it worse: all four models share the same silhouette language and two of them are the same colour. So read the range by job, not by "which is best".</p>
+
+            <h2>The verdict first</h2>
+            <div class="card">
+                <h3>Sherpa Lined Shacket &mdash; $368, Navy</h3>
+                <p>Buy it only if it replaces a winter jacket. If it joins one, you have paid outerwear money for a second lining.</p>
+            </div>
+            <div class="card">
+                <h3>Jersey Hooded Shacket &mdash; $218, Tan</h3>
+                <p>The casual one. Buy it if a hood belongs in your layering and tan is a colour you are missing.</p>
+            </div>
+            <div class="card">
+                <h3>Brushed Shammy Shacket &mdash; $188, Moss</h3>
+                <p>The default answer. Not the best of the four &mdash; the least expensive mistake of the four.</p>
+            </div>
+            <div class="card">
+                <h3>Stowe Quilt Shacket &mdash; $168, Navy</h3>
+                <p>The budget cap. Buy it if $168 is a hard ceiling and your cold weather is mild.</p>
+            </div>
+
+            <p>What follows is the reasoning, plus two pairings we would talk you out of. All four sit in <a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=2a19uufO9Gk0CJ8L7p3bMfxznBK8pkJgh732jYVahlFQ_bvYrgGUNPJLa73BNyJOWDr_bKtqaw2aB0uxRFzbIMLpR_bR_a9WQ_b9J1X3rVg_c_c&new=https%3A%2F%2Fjohnnie-o.com" rel="sponsored nofollow noopener">Johnnie-O's outerwear range</a>, mixed in with the flannels and chore coats, which matters more than it sounds.</p>
+
+            <h2>What the four have in common</h2>
+            <p>Three shared traits, and each one changes a decision.</p>
+            <p><strong>One silhouette.</strong> Button front, shirt collar, jacket weight. The differences are lining, hood and quilting, so you are choosing between amounts of insulation rather than between styles.</p>
+            <p><strong>Two of the four are Navy.</strong> The $368 Sherpa Lined and the $168 Stowe Quilt finish the same, which makes buying both the most expensive mistake available here: $536 for one coat, twice.</p>
+            <p><strong>All four clear free shipping alone.</strong> Johnnie-O ships free on U.S. orders of $150 or more and the cheapest shacket is $168, so there is no reason to pad a cart with a henley. Order one piece and nothing else.</p>
+            <p>The range also competes with itself: Performance Flannel $168, Fleece Tech Hoodie $198, Quilted Chore Coat $248. Any shacket above the chore coat's price should be judged as outerwear, because that is what you are paying for.</p>
+
+            <h2>Sherpa Lined Shacket, $368 &mdash; the only one that is outerwear</h2>
+            <p>The name does the explaining: the lining is the product. You are not buying a heavier shirt, you are buying a light jacket that buttons like a shirt. At $368 it tops the brand's main price band, which runs from $138 to $368, and it sits $120 above the Quilted Chore Coat.</p>
+            <p>That $120 is the argument. If you want warmth without a coat, you are paying for the lining, and nothing cheaper in the lineup does that job. If a real winter coat is already in the closet, the sherpa duplicates the work that coat's lining already does.</p>
+            <ul>
+                <li><strong>Buy it if</strong> you want one grab-and-go layer for cold mornings and nothing bulky underneath.</li>
+                <li><strong>Skip it if</strong> a winter coat is already in rotation, or your cold season lasts under two months.</li>
+            </ul>
+
+            <h2>Jersey Hooded Shacket, $218 &mdash; the hood is the entire decision</h2>
+            <p>The $30 step up from Brushed Shammy buys a hood, not warmth, and a hood changes what the garment is for. Hooded is casual by construction: it works over a T-shirt, looks redundant over another hoodie, and does not survive being worn over a collared shirt in any setting where you need to look deliberate.</p>
+            <p>Tan is also the only colourway here that is neither navy nor green, so it separates itself from the rest of your closet &mdash; and it is the lightest colour of the four, which is the one that shows marks first. That is the honest trade.</p>
+            <ul>
+                <li><strong>Buy it if</strong> you wear it with tees and want something that reads as an upgrade on a hoodie.</li>
+                <li><strong>Skip it if</strong> you already own a hooded layer near $198, or the shacket has to look smart over a shirt.</li>
+            </ul>
+
+            <h2>Brushed Shammy Shacket, $188 &mdash; the one most people should buy</h2>
+            <p>$188 is $20 above the Performance Flannel and $10 below the Fleece Tech Hoodie, the most competitive slice of the whole site. Moss is the only green in the group and the only colourway that will not duplicate something you own.</p>
+            <p>The case is not that it is the best shacket, it is that it is the least expensive mistake. It sits mid-range on both axes that matter: warm enough to be a third layer, light enough to be a second, $30 short of the hooded model and $180 short of the sherpa. If you cannot name the job, this is where being wrong costs least.</p>
+            <div class="note">
+                <p><strong>Rule of thumb:</strong> spend up only when you can describe the specific cold you are buying for. "It gets cold here" is not a job description; "I walk twenty minutes at 7am in November" is. The Sherpa earns its $368 on the second sentence.</p>
+            </div>
+
+            <h2>Stowe Quilt Shacket, $168 &mdash; the budget cap, and its two limits</h2>
+            <p>At $168 it costs exactly what the Performance Flannel Button Down costs, which reframes the purchase: you are choosing between a shirt and a shirt-jacket at the same price, not buying a lower grade of shacket.</p>
+            <p>Two limits. Quilting reads as a liner rather than a coat, so this is an indoors-and-mild-weather piece, not the one you rely on in January. And Navy is already taken by the $368 model, so it is not a stepping stone &mdash; want the sherpa later and you will own the same colour twice.</p>
+            <ul>
+                <li><strong>Buy it if</strong> the budget is fixed and you want the shacket look without the shacket weight.</li>
+                <li><strong>Skip it if</strong> you suspect the sherpa is in your future, or you own a navy quilted layer already.</li>
+            </ul>
+
+            <h2>Side by side</h2>
+            <table>
+                <tr><th>Model</th><th>Price</th><th>Colour</th><th>Job it does</th><th>Skip it if</th></tr>
+                <tr>
+                    <td><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=2a19uufO9Gk0CJ8L7p3bMfxznBK8pkJgh732jYVahlFQ_bvYrgGUNPJLa73BNyJOWDr_bKtqaw2aB0uxRFzbIMLpR_bR_a9WQ_b9J1X3rVg_c_c&new=https%3A%2F%2Fjohnnie-o.com" rel="sponsored nofollow noopener">Sherpa Lined Shacket</a></td>
+                    <td><b>$368</b></td><td>Navy</td><td>Cold-morning outerwear</td><td>You already own a winter coat</td>
+                </tr>
+                <tr>
+                    <td><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=2a19uufO9Gk0CJ8L7p3bMfxznBK8pkJgh732jYVahlFQ_bvYrgGUNPJLa73BNyJOWDr_bKtqaw2aB0uxRFzbIMLpR_bR_a9WQ_b9J1X3rVg_c_c&new=https%3A%2F%2Fjohnnie-o.com" rel="sponsored nofollow noopener">Jersey Hooded Shacket</a></td>
+                    <td><b>$218</b></td><td>Tan</td><td>Casual hooded layer</td><td>It must look smart over a shirt</td>
+                </tr>
+                <tr>
+                    <td><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=2a19uufO9Gk0CJ8L7p3bMfxznBK8pkJgh732jYVahlFQ_bvYrgGUNPJLa73BNyJOWDr_bKtqaw2aB0uxRFzbIMLpR_bR_a9WQ_b9J1X3rVg_c_c&new=https%3A%2F%2Fjohnnie-o.com" rel="sponsored nofollow noopener">Brushed Shammy Shacket</a></td>
+                    <td><b>$188</b></td><td>Moss</td><td>Everyday third layer</td><td>You need a hood or real warmth</td>
+                </tr>
+                <tr>
+                    <td><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=2a19uufO9Gk0CJ8L7p3bMfxznBK8pkJgh732jYVahlFQ_bvYrgGUNPJLa73BNyJOWDr_bKtqaw2aB0uxRFzbIMLpR_bR_a9WQ_b9J1X3rVg_c_c&new=https%3A%2F%2Fjohnnie-o.com" rel="sponsored nofollow noopener">Stowe Quilt Shacket</a></td>
+                    <td><b>$168</b></td><td>Navy</td><td>Mild-weather layer</td><td>You want a winter piece</td>
+                </tr>
+            </table>
+
+            <h2>Deciding from what you already own</h2>
+            <p>Price comparison is half the exercise. The other half is an audit of the closet, and it takes about five minutes.</p>
+            <ol class="steps">
+                <li><strong>Count your warm layers.</strong> One winter coat plus one hoodie means you need a third layer, not a fourth. That caps sensible spend at $188 and rules out the sherpa.</li>
+                <li><strong>Name the colour you are missing.</strong> If your outerwear is already navy or black, Moss and Tan are the only two options here that add anything.</li>
+                <li><strong>Decide hood or no hood by what you wear under it.</strong> Tees pull you to $218; collared shirts and knits pull you to $188 or $368.</li>
+                <li><strong>Set the ceiling with the other layering prices.</strong> Flannel $168, hoodie $198, chore coat $248. Above the chore coat you are buying a coat, so compare it to coats.</li>
+                <li><strong>Check sizing on the product page, not the category page.</strong> Johnnie-O runs a Big &amp; Tall line, but sizing notes live on individual pages &mdash; and a shacket one size up is a different look, not just a different fit.</li>
+            </ol>
+
+            <h2>Two pairings that make no sense</h2>
+            <div class="warn">
+                <p><strong>Sherpa Lined $368 plus Stowe Quilt $168</strong> is the same colour and the same job twice, for $536. <strong>Jersey Hooded $218 plus Fleece Tech Hoodie $198</strong> is two hooded layers for $416, and you will reach for the same one every time. In both cases the second purchase is a spare, not a wardrobe.</p>
+            </div>
+
+            <h2>If you only buy one</h2>
+            <div class="verdict">
+                <h3>ClearGoals verdict</h3>
+                <div class="n">$188, Moss</div>
+                <p>The Brushed Shammy is the answer for most people: middle of the price range, middle of the warmth range, and being wrong about it costs $60 rather than $180. Take the Sherpa Lined at $368 only if it replaces a winter coat rather than joining one, the Jersey Hooded at $218 only if a hood is already part of how you dress, and the Stowe Quilt at $168 only if the budget is fixed and the climate is mild.</p>
+                <p>One purchase, one job, no duplicate colourway. That is the whole decision.</p>
+            </div>
+
+            <div class="cta">
+                <h3>See the current shacket lineup</h3>
+                <p>Sherpa Lined, Jersey Hooded, Brushed Shammy and Stowe Quilt are listed on the brand's own site, alongside the flannels and chore coats they compete with. Prices and availability are shown live.</p>
+                <a class="btn-teal" href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=2a19uufO9Gk0CJ8L7p3bMfxznBK8pkJgh732jYVahlFQ_bvYrgGUNPJLa73BNyJOWDr_bKtqaw2aB0uxRFzbIMLpR_bR_a9WQ_b9J1X3rVg_c_c&new=https%3A%2F%2Fjohnnie-o.com" rel="sponsored nofollow noopener">Browse Johnnie-O</a>
+            </div>
+
+            <p style="font-size:13px;color:#9CA3AF;">Prices checked on Johnnie-O's product pages in October 2026 and reflect U.S. dollar list prices at the time of writing; current pricing, colourways and stock are shown on the product page. Some links on this page are affiliate links, which means ClearGoals may earn a small commission if you buy &mdash; it does not change what you pay or what we recommend.</p>
+        </div>
+    </main>
+
+    <footer id="privacy">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ClearGoals Reviews</h4>
+                    <p>Independent product review site making buying decisions simpler. Real testing, honest verdicts, zero bias.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <a href="../index.html#guides">Tech &amp; Gadgets</a>
+                    <a href="../index.html#guides">Home &amp; Kitchen</a>
+                    <a href="../index.html#guides">Fitness &amp; Lifestyle</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#guides">All Reviews</a>
+                    <a href="../index.html#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2026 ClearGoals Reviews. All Rights Reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

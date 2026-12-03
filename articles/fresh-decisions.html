@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Gift Sets: Buying by Rating Count and Shipping Deadline | ClearGoals Reviews</title>
+    <meta name="description" content="How to choose fresh holiday gift sets: reading rating counts as evidence, matching sets to recipients, when jumbo sizes make sense, December shipping cut-offs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --dark:#181C20;
+            --dark-mid:#22272D;
+            --teal:#0D9488;
+            --teal-light:#2DD4BF;
+            --teal-pale:#E6F7F4;
+            --coral:#E8725C;
+            --sand:#FAF9F7;
+            --sand-deep:#F0EDE8;
+            --white:#FFF;
+            --warm:#5C6370;
+            --muted:#9CA3AF;
+            --line:#E5E2DC;
+            --shadow:0 4px 16px rgba(24,28,32,0.07);
+            --shadow-lg:0 12px 36px rgba(24,28,32,0.12);
+            --t:all .3s ease;
+        }
+        body {
+            font-family:'Outfit',sans-serif;
+            background:var(--sand);
+            color:var(--warm);
+            line-height:1.9;
+        }
+        h1,h2,h3,h4 { font-family:'Lora',serif; color:var(--dark); }
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+        header {
+            position:sticky;
+            top:0;
+            z-index:999;
+            background:rgba(250,249,247,0.88);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--line);
+        }
+        .nav-wrap { display:flex; justify-content:space-between; align-items:center; height:68px; }
+        .logo {
+            font-family:'Outfit',sans-serif;
+            font-size:21px;
+            font-weight:700;
+            color:var(--dark);
+            text-decoration:none;
+            letter-spacing:-0.3px;
+        }
+        .logo span { color:var(--teal); }
+        .nav-links a {
+            color:var(--warm);
+            text-decoration:none;
+            margin-left:30px;
+            font-size:14px;
+            font-weight:500;
+            transition:var(--t);
+        }
+        .nav-links a:hover { color:var(--teal); }
+        .article-wrap { max-width:780px; margin:64px auto; }
+        .crumb { font-size:13px; color:var(--muted); margin-bottom:22px; }
+        .crumb a { color:var(--muted); text-decoration:none; }
+        .crumb a:hover { color:var(--teal); }
+        .pill {
+            display:inline-block;
+            background:var(--teal-pale);
+            color:var(--teal);
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1.2px;
+            padding:6px 16px;
+            border-radius:30px;
+            margin-bottom:16px;
+        }
+        .article-wrap h1 { font-size:38px; line-height:1.3; margin-bottom:22px; }
+        .standfirst {
+            font-size:17.5px;
+            color:var(--warm);
+            margin-bottom:30px;
+            padding-bottom:26px;
+            border-bottom:1px solid var(--line);
+        }
+        .meta { font-size:13px; color:var(--muted); margin-bottom:30px; }
+        .article-body p { font-size:16.5px; margin-bottom:20px; }
+        .article-body h2 { font-size:27px; margin:44px 0 14px; }
+        .article-body h3 { font-size:20px; margin:30px 0 10px; color:var(--dark); }
+        .article-body ul, .article-body ol { margin:0 0 22px 20px; }
+        .article-body li { margin-bottom:9px; font-size:16px; }
+        .article-body li strong, .article-body p strong { color:var(--dark); }
+        .article-body a:not(.btn-teal) {
+            color:var(--teal);
+            font-weight:600;
+            text-decoration:none;
+            border-bottom:1px solid rgba(13,148,136,0.3);
+        }
+        .article-body a:not(.btn-teal):hover { color:var(--teal-light); }
+        .note {
+            background:var(--teal-pale);
+            border-left:4px solid var(--teal);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .note strong { color:var(--teal); }
+        .note p { margin-bottom:0; }
+        .warn {
+            background:#FFF1EE;
+            border-left:4px solid var(--coral);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .warn strong { color:var(--coral); }
+        .warn p { margin-bottom:0; }
+        .card {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:28px 30px;
+            box-shadow:var(--shadow);
+            margin:28px 0;
+        }
+        .card h3 { margin-top:0; color:var(--teal); }
+        .card p:last-child { margin-bottom:0; }
+        table {
+            width:100%;
+            border-collapse:collapse;
+            margin:26px 0;
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:14px;
+            overflow:hidden;
+            font-size:15px;
+        }
+        th {
+            background:var(--sand-deep);
+            text-align:left;
+            padding:13px 16px;
+            font-family:'Outfit',sans-serif;
+            font-weight:700;
+            font-size:13px;
+            color:var(--dark);
+        }
+        td { padding:13px 16px; border-top:1px solid var(--line); }
+        td b { color:var(--teal); }
+        .verdict {
+            background:var(--dark);
+            border-radius:20px;
+            padding:34px;
+            margin:40px 0;
+        }
+        .verdict h3 { color:#fff; margin-top:0; }
+        .verdict .n {
+            font-family:'Lora',serif;
+            font-size:42px;
+            color:var(--teal-light);
+            margin-bottom:12px;
+        }
+        .verdict p { color:#C6CAD0; margin-bottom:0; font-size:16px; }
+        .verdict p + p { margin-top:12px; }
+        .cta {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:22px;
+            padding:38px 32px;
+            text-align:center;
+            margin:40px 0;
+            box-shadow:var(--shadow-lg);
+        }
+        .cta h3 { margin-top:0; font-size:24px; }
+        .cta p { color:var(--muted); font-size:15px; margin-bottom:22px; }
+        .btn-teal {
+            display:inline-block;
+            background:var(--teal);
+            color:#fff;
+            padding:14px 34px;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:14px;
+            box-shadow:0 4px 16px rgba(13,148,136,0.25);
+            transition:var(--t);
+        }
+        .btn-teal:hover { background:var(--teal-light); transform:translateY(-3px); }
+        footer { background:var(--dark); padding:56px 0 28px; margin-top:80px; }
+        .footer-grid {
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 1fr;
+            gap:40px;
+            margin-bottom:44px;
+        }
+        .footer-col h4 {
+            color:#fff;
+            margin-bottom:16px;
+            font-family:'Outfit',sans-serif;
+            font-size:16px;
+            font-weight:700;
+        }
+        .footer-col p { color:var(--muted); font-size:14px; }
+        .footer-col a {
+            display:block;
+            color:var(--muted);
+            text-decoration:none;
+            margin-bottom:10px;
+            font-size:14px;
+            transition:var(--t);
+        }
+        .footer-col a:hover { color:var(--teal-light); }
+        .copyright {
+            text-align:center;
+            color:#4A4E56;
+            font-size:13px;
+            padding-top:20px;
+            border-top:1px solid rgba(255,255,255,0.06);
+        }
+        @media(max-width:992px) { .footer-grid { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:640px) {
+            .article-wrap h1 { font-size:27px; }
+            .footer-grid { grid-template-columns:1fr; }
+            .nav-links { display:none; }
+            table { font-size:13.5px; }
+            th,td { padding:10px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="../index.html" class="logo">Clear<span>Goals</span></a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">Reviews</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container article-wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Reviews</a> / Fresh guide</div>
+        <span class="pill">Lifestyle</span>
+        <h1>Fresh Gift Sets: Buying by Rating Count and Shipping Deadline</h1>
+        <p class="standfirst">A skincare gift set is a bet on somebody else's routine. You are guessing that they cleanse at night, that they like a cream texture, and that they will open a second jar instead of leaving it in a drawer. Fresh makes that bet easier than most brands because the site publishes rating counts next to the sets, and the counts are wildly uneven. That unevenness is the most useful thing on the page.</p>
+        <div class="meta">November 22, 2026 &middot; 7 min read</div>
+
+        <div class="article-body">
+        <p>Look at the holiday grid. <strong>the soft set</strong> carries 4.4 from 1,510 ratings. <strong>the moisture reset</strong> carries 5.0 from 11. <strong>the lip edit</strong> carries 5.0 from 4. Several sets, including the night shift and the smooth revival, carry no ratings at all because they are new this season. A perfect score from four people is not the same evidence as a good score from fifteen hundred.</p>
+        <h2>Rating counts are the honest signal</h2>
+        <p>In gift shopping, the number you want is not the star average but the sample size behind it. A set with more than a thousand ratings has been through a full seasonal cycle, which means it has survived reformulations, shipping complaints and people who bought it for the wrong skin type. A brand-new set with four ratings has survived nothing yet. That does not make it bad, but it makes it a risk you should only take for yourself, not for a gift.</p>
+        <table>
+            <thead><tr><th>Set</th><th>Price</th><th>Evidence on the page</th><th>Buy it for</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>the soft set</td><td>$52.00</td><td>4.4 from 1,510 ratings</td><td>The safest gift in the grid</td></tr>
+            <tr>
+            <td>double cleanse duo</td><td>$69.00</td><td>New this season</td><td>Someone who already double cleanses</td></tr>
+            <tr>
+            <td>the moisture reset</td><td>$49.00</td><td>5.0 from 11 ratings</td><td>A dry-skin routine, small sample</td></tr>
+            <tr>
+            <td>the smooth revival</td><td>$89.00</td><td>New this season</td><td>The one big spend of the year</td></tr>
+            <tr>
+            <td>the lip edit</td><td>$45.00</td><td>5.0 from 4 ratings</td><td>A small add-on gift</td></tr>
+            <tr>
+            <td>the night shift</td><td>$42.00</td><td>New this season</td><td>A night-routine experiment</td></tr>
+            <tr>
+            <td>the lip drip</td><td>$35.00</td><td>New this season</td><td>A stocking filler</td></tr>
+            </tbody>
+        </table>
+        <p>Full range and current prices: <a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=dd75NoIDTBr_bkZpzSZQSmFgoWh_a2iVtVZZyKikCTj1Pnv9kvXblFiDsk5pBUxbb2X1cvF_afnIwCwLdQvWC7ItRbjPrftmJkiOmRWOg_c_c&new=https%3A%2F%2Fwww.fresh.com%2F" target="_blank" rel="sponsored nofollow noopener">Shop Fresh</a>.</p>
+        <p>The price ladder is unusually compressed: $35 to $89 covers the whole holiday selection. That means you are not choosing by budget so much as by how much product the recipient will genuinely use. A $89 set given to someone who has never finished a serum is a $89 ornament. A $35 lip set given to someone who already owns three lip balms is a $35 duplicate.</p>
+        <h2>Bundles versus one good thing</h2>
+        <p>Two of the sets are explicitly bundles rather than single products. The <strong>double cleanse duo</strong> at $69 is built for a two-step cleanse, and <strong>the lip edit</strong> at $45 gathers several lip products at once. Bundles are only good value when the recipient already performs the step. If they do not double cleanse, the duo is one useful bottle and one unopened one.</p>
+        <ul>
+            <li>Skip any set whose step the recipient does not already perform.</li>
+            <li>Skip a big set as a first-time gift; start with a lip or a small set.</li>
+            <li>Skip buying two sets for the same person unless the steps differ.</li>
+            <li>Skip the jumbo sizes as a gift; they are a value purchase for a household, not a present.</li>
+            <li>Skip the newest sets if you need a guaranteed reaction.</li>
+        </ul>
+        <p>The <strong>jumbo value sizes</strong> section is the exception to that last rule. Bigger bottles are the cheapest way to buy skincare per millilitre, and they are worth it for the person who already knows the product. They are not worth it as a gift, because a giant bottle reads as practical rather than thoughtful, and because it commits the recipient to a scent or texture for half a year.</p>
+        <blockquote><p>The best gift set is the one that replaces something the recipient already finished, not the one that adds another step.</p></blockquote>
+        <h2>Finding the right step</h2>
+        <p>The category row is more useful than the set grid for narrowing: <strong>cleansers</strong>, <strong>toners</strong>, <strong>essences and serums</strong>, <strong>moisturizers</strong>, <strong>masks</strong>, <strong>eye care</strong>, <strong>lip care</strong> and <strong>bodycare</strong>. If you know the recipient's routine, find their weakest step and buy there. If you do not know it, the <strong>skincare finder</strong> and <strong>lip care finder</strong> quizzes are short enough to do in front of them without it feeling like a survey.</p>
+        <p>The collection shelves are the other way in. <strong>Crème Ancienne</strong>, <strong>Sugar</strong>, <strong>Soy</strong>, <strong>Black Tea</strong>, <strong>Rose</strong>, <strong>Kombucha</strong>, <strong>Lotus</strong> and <strong>Umbrian Clay</strong> each run their own logic. Sending someone into a collection they already love is safer than sending them into a category, because the texture and the scent are already settled.</p>
+        <h2>Read the set name as an instruction</h2>
+        <p>The names are not decorative. <strong>the moisture reset</strong> is aimed at dryness, <strong>the night shift</strong> at an evening routine, <strong>the smooth revival</strong> at texture, and <strong>the lip drip</strong> and <strong>the lip edit</strong> at the one step almost everyone skips. If the recipient's complaint is tightness in winter, the moisture set answers it; if the complaint is dullness, none of the lip sets will. Match the name to the complaint and you have done most of the work.</p>
+        <p>There is a second signal in how the sets are built. A duo is a routine, a single-texture set is a product, and a mixed set is an introduction. Buying a routine for someone with no routine is the most common gift mistake in this category, because it hands them homework. Buy an introduction first, and let them come back for the routine.</p>
+        <h2>The December deadlines are the real constraint</h2>
+        <p>The site gives three cut-offs for delivery by 24 December, all at 11 AM EST: <strong>standard by Wednesday 16 December</strong>, <strong>2-day express by Friday 18 December</strong>, <strong>next day by Monday 21 December</strong>. Those dates are not suggestions. A gift set that arrives on the 27th is a gift set you will be explaining, so work backwards from the date you need rather than forwards from the day you shop.</p>
+        <p>There are two promotions running alongside the sets: buying a gift set gets you a gift, and the sets themselves are already reduced. The trigger is the set, so if you were going to buy one anyway, the extra item is free value. Buying a set specifically to unlock the gift is not.</p>
+        <div class="cta">
+            <p><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=dd75NoIDTBr_bkZpzSZQSmFgoWh_a2iVtVZZyKikCTj1Pnv9kvXblFiDsk5pBUxbb2X1cvF_afnIwCwLdQvWC7ItRbjPrftmJkiOmRWOg_c_c&new=https%3A%2F%2Fwww.fresh.com%2F" target="_blank" rel="sponsored nofollow noopener">Shop fresh</a></p>
+        </div>
+        <p>The short version: pick the step the recipient already uses, prefer the set with a thousand ratings over the one with four, and order early enough that the deadline is a detail instead of the story.</p>
+        <p style="font-size:13px;color:#888;">Fresh 的內容與價格以官網即時顯示為準（<a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=dd75NoIDTBr_bkZpzSZQSmFgoWh_a2iVtVZZyKikCTj1Pnv9kvXblFiDsk5pBUxbb2X1cvF_afnIwCwLdQvWC7ItRbjPrftmJkiOmRWOg_c_c&new=https%3A%2F%2Fwww.fresh.com%2F" target="_blank" rel="sponsored nofollow noopener">官網</a>）。本站部分連結為聯盟連結，成交時我們可能獲得佣金，不影響你支付的價格。</p>
+        </div>
+    </main>
+
+<footer id="privacy">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ClearGoals Reviews</h4>
+                    <p>Independent product review site making buying decisions simpler. Real testing, honest verdicts, zero bias.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <a href="../index.html#guides">Tech &amp; Gadgets</a>
+                    <a href="../index.html#guides">Home &amp; Kitchen</a>
+                    <a href="../index.html#guides">Fitness &amp; Lifestyle</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#guides">All Reviews</a>
+                    <a href="../index.html#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2026 ClearGoals Reviews. All Rights Reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

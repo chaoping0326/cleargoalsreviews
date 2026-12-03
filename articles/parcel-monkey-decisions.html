@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcel Monkey: Compare Cross-Border Parcels by Chargeable Weight | ClearGoals Reviews</title>
+    <meta name="description" content="Volumetric weight, collection versus drop-off, cover, duty and transit tiers: the fields to hold constant when you compare carriers for one carton.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --dark:#181C20;
+            --dark-mid:#22272D;
+            --teal:#0D9488;
+            --teal-light:#2DD4BF;
+            --teal-pale:#E6F7F4;
+            --coral:#E8725C;
+            --sand:#FAF9F7;
+            --sand-deep:#F0EDE8;
+            --white:#FFF;
+            --warm:#5C6370;
+            --muted:#9CA3AF;
+            --line:#E5E2DC;
+            --shadow:0 4px 16px rgba(24,28,32,0.07);
+            --shadow-lg:0 12px 36px rgba(24,28,32,0.12);
+            --t:all .3s ease;
+        }
+        body {
+            font-family:'Outfit',sans-serif;
+            background:var(--sand);
+            color:var(--warm);
+            line-height:1.9;
+        }
+        h1,h2,h3,h4 { font-family:'Lora',serif; color:var(--dark); }
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+        header {
+            position:sticky;
+            top:0;
+            z-index:999;
+            background:rgba(250,249,247,0.88);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--line);
+        }
+        .nav-wrap { display:flex; justify-content:space-between; align-items:center; height:68px; }
+        .logo {
+            font-family:'Outfit',sans-serif;
+            font-size:21px;
+            font-weight:700;
+            color:var(--dark);
+            text-decoration:none;
+            letter-spacing:-0.3px;
+        }
+        .logo span { color:var(--teal); }
+        .nav-links a {
+            color:var(--warm);
+            text-decoration:none;
+            margin-left:30px;
+            font-size:14px;
+            font-weight:500;
+            transition:var(--t);
+        }
+        .nav-links a:hover { color:var(--teal); }
+        .article-wrap { max-width:780px; margin:64px auto; }
+        .crumb { font-size:13px; color:var(--muted); margin-bottom:22px; }
+        .crumb a { color:var(--muted); text-decoration:none; }
+        .crumb a:hover { color:var(--teal); }
+        .pill {
+            display:inline-block;
+            background:var(--teal-pale);
+            color:var(--teal);
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1.2px;
+            padding:6px 16px;
+            border-radius:30px;
+            margin-bottom:16px;
+        }
+        .article-wrap h1 { font-size:38px; line-height:1.3; margin-bottom:22px; }
+        .standfirst {
+            font-size:17.5px;
+            color:var(--warm);
+            margin-bottom:30px;
+            padding-bottom:26px;
+            border-bottom:1px solid var(--line);
+        }
+        .meta { font-size:13px; color:var(--muted); margin-bottom:30px; }
+        .article-body p { font-size:16.5px; margin-bottom:20px; }
+        .article-body h2 { font-size:27px; margin:44px 0 14px; }
+        .article-body h3 { font-size:20px; margin:30px 0 10px; color:var(--dark); }
+        .article-body ul, .article-body ol { margin:0 0 22px 20px; }
+        .article-body li { margin-bottom:9px; font-size:16px; }
+        .article-body li strong, .article-body p strong { color:var(--dark); }
+        .article-body a:not(.btn-teal) {
+            color:var(--teal);
+            font-weight:600;
+            text-decoration:none;
+            border-bottom:1px solid rgba(13,148,136,0.3);
+        }
+        .article-body a:not(.btn-teal):hover { color:var(--teal-light); }
+        .note {
+            background:var(--teal-pale);
+            border-left:4px solid var(--teal);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .note strong { color:var(--teal); }
+        .note p { margin-bottom:0; }
+        .warn {
+            background:#FFF1EE;
+            border-left:4px solid var(--coral);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .warn strong { color:var(--coral); }
+        .warn p { margin-bottom:0; }
+        .card {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:28px 30px;
+            box-shadow:var(--shadow);
+            margin:28px 0;
+        }
+        .card h3 { margin-top:0; color:var(--teal); }
+        .card p:last-child { margin-bottom:0; }
+        table {
+            width:100%;
+            border-collapse:collapse;
+            margin:26px 0;
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:14px;
+            overflow:hidden;
+            font-size:15px;
+        }
+        th {
+            background:var(--sand-deep);
+            text-align:left;
+            padding:13px 16px;
+            font-family:'Outfit',sans-serif;
+            font-weight:700;
+            font-size:13px;
+            color:var(--dark);
+        }
+        td { padding:13px 16px; border-top:1px solid var(--line); }
+        td b { color:var(--teal); }
+        .verdict {
+            background:var(--dark);
+            border-radius:20px;
+            padding:34px;
+            margin:40px 0;
+        }
+        .verdict h3 { color:#fff; margin-top:0; }
+        .verdict .n {
+            font-family:'Lora',serif;
+            font-size:42px;
+            color:var(--teal-light);
+            margin-bottom:12px;
+        }
+        .verdict p { color:#C6CAD0; margin-bottom:0; font-size:16px; }
+        .verdict p + p { margin-top:12px; }
+        .cta {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:22px;
+            padding:38px 32px;
+            text-align:center;
+            margin:40px 0;
+            box-shadow:var(--shadow-lg);
+        }
+        .cta h3 { margin-top:0; font-size:24px; }
+        .cta p { color:var(--muted); font-size:15px; margin-bottom:22px; }
+        .btn-teal {
+            display:inline-block;
+            background:var(--teal);
+            color:#fff;
+            padding:14px 34px;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:14px;
+            box-shadow:0 4px 16px rgba(13,148,136,0.25);
+            transition:var(--t);
+        }
+        .btn-teal:hover { background:var(--teal-light); transform:translateY(-3px); }
+        footer { background:var(--dark); padding:56px 0 28px; margin-top:80px; }
+        .footer-grid {
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 1fr;
+            gap:40px;
+            margin-bottom:44px;
+        }
+        .footer-col h4 {
+            color:#fff;
+            margin-bottom:16px;
+            font-family:'Outfit',sans-serif;
+            font-size:16px;
+            font-weight:700;
+        }
+        .footer-col p { color:var(--muted); font-size:14px; }
+        .footer-col a {
+            display:block;
+            color:var(--muted);
+            text-decoration:none;
+            margin-bottom:10px;
+            font-size:14px;
+            transition:var(--t);
+        }
+        .footer-col a:hover { color:var(--teal-light); }
+        .copyright {
+            text-align:center;
+            color:#4A4E56;
+            font-size:13px;
+            padding-top:20px;
+            border-top:1px solid rgba(255,255,255,0.06);
+        }
+        @media(max-width:992px) { .footer-grid { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:640px) {
+            .article-wrap h1 { font-size:27px; }
+            .footer-grid { grid-template-columns:1fr; }
+            .nav-links { display:none; }
+            table { font-size:13.5px; }
+            th,td { padding:10px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="../index.html" class="logo">Clear<span>Goals</span></a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">Reviews</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container article-wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Reviews</a> / Parcel Monkey guide</div>
+        <span class="pill">Parcel Delivery</span>
+        <h1>Parcel Monkey: Compare Cross-Border Parcels by Chargeable Weight</h1>
+        <p class="standfirst">Put one carton in front of three carriers and you can get three prices and, quite often, three different weights. What changed is not the box but the way each company turns it into a billable number: which weight it charges, which extras it adds, what it assumes about how the parcel leaves your hands. Parcel Monkey puts those companies side by side instead of four browser tabs, but the comparison is only as honest as the inputs. Decide what you are asking each carrier to do before you read a total.</p>
+        <div class="meta">November 23, 2026 &middot; 7 min read</div>
+
+        <div class="article-body">
+        <h2>Chargeable weight starts with the packed box</h2>
+        <p>Carriers do not bill the number your bathroom scale shows. They bill the greater of the actual weight and a volumetric weight built from the space the parcel occupies: length times width times height, divided by a factor the carrier chooses, then rounded up. A light, bulky carton can be billed at several times what it weighs; a dense, small one at its real weight. That is why one box can be quoted differently before any service difference appears. So measure the outside of the taped, labelled box on all three sides, round each side up — a protruding label or a bulging lid counts, and the gap between 40 and 41 centimetres can move a parcel into another size band. Weigh the packed parcel rather than the item you started with, and round up: under-declaring gets corrected later, at the depot, with an invoice attached.</p>
+        <h2>Collection and drop-off are two different products</h2>
+        <p>The same parcel is a different purchase depending on who carries it to the network. Collection means a driver comes to the address — the only realistic route for a flat-pack, a chair or anything over twenty kilos, and the site points to collection from your door for large and heavy items. Drop-off means taking it to a shop or locker and paying less for the carrying you did yourself. Neither is cheaper in principle. Hold the handover constant: a collection quote against a drop-off quote is not a comparison, it is two different jobs.</p>
+        <h2>Insurance and customs are separate lines for a reason</h2>
+        <p>Cover is usually optional and priced separately from transport, so a cheap quote with no declared value and a slightly dearer one with cover are not the same offer. On a parcel crossing a border there is a second layer: duty and tax may be charged at destination, and the receiver can be the one asked to pay. Read the total to see what it includes rather than assuming the number on screen is the number at the door. Describe the contents plainly and have the paperwork the destination requires ready before the driver arrives, not after the parcel is held.</p>
+        <h2>Choose the transit tier before you compare prices</h2>
+        <p>Every route is sold in bands, and the bands are not interchangeable. A next-day or timed quote set against a standard one is a faster service, not a worse deal; the same goes for weekend and same-day options, which exist because the deadline is a moment rather than a date. Sort by the band that meets your deadline first, then compare inside it. The site lets you browse delivery companies rather than buy a single carrier's rate, which helps only if every quote in the list answers the same question.</p>
+        <h2>Several boxes: one booking, separate numbers</h2>
+        <p>Sending more than one parcel is treated as its own case on the site, and rightly so. Measure and weigh each box separately: a booking built on the average of six cartons will be wrong for five of them. Book them in one go so the collection is a single visit. Then ask the question that decides the cost — whether combining two boxes into one larger carton lowers the total, or pushes the combined parcel into a size band where volumetric weight punishes you for the extra air.</p>
+        <h2>One box, several carriers: where the difference really comes from</h2>
+        <p>This is the part worth internalising. Swap the carrier on an identical carton and the price gap is rarely about service quality. It comes from the <strong>chargeable weight</strong> calculation — a different dividing factor, a different rounding rule — and from the <strong>surcharge list</strong> bolted onto it: fuel, remote or residential delivery, oversize handling, a collection charge where another company includes pickup. Add optional cover and customs handling and the ranking can reverse. Two quotes that look like a price difference are usually a difference in what each one counts.</p>
+        <table>
+            <thead><tr><th>Field</th><th>Why it moves the total</th><th>What to enter</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>Actual weight</td><td>The floor for the billed weight</td><td>Packed parcel on a scale, rounded up</td></tr>
+            <tr>
+            <td>Dimensions</td><td>Feeds the volumetric weight</td><td>Outside of the taped box, each side rounded up</td></tr>
+            <tr>
+            <td>Handover</td><td>Collection costs more than drop-off</td><td>The same option on every quote you read</td></tr>
+            <tr>
+            <td>Transit tier</td><td>Faster bands cost more</td><td>The slowest band that still meets the deadline</td></tr>
+            <tr>
+            <td>Declared value and cover</td><td>Priced separately from transport</td><td>Replacement cost of the contents</td></tr>
+            <tr>
+            <td>Duty and tax</td><td>May be collected at destination</td><td>Who pays, and whether the total includes it</td></tr>
+            <tr>
+            <td>Piece count</td><td>Charged per parcel, not per booking</td><td>Each box measured and weighed on its own</td></tr>
+            </tbody>
+        </table>
+        <p>Routes and live prices: <a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=b957SbWrFh5L9F4Jo57I5JbFZoKrEIhgqLxJ75QVVGqfiw7pGVQ3liNBWGJySLAC0rTOggOwe_bmC6mmMBHfVlwLc6tfskkPfbFHlEQ_c_c&new=https%3A%2F%2Fwww.parcelmonkey.com%2F" target="_blank" rel="sponsored nofollow noopener">Compare on Parcel Monkey</a>.</p>
+        <h2>Hold these constant, and the comparison means something</h2>
+        <ul>
+            <li>The packed box, taped, labelled and measured on all three sides.</li>
+            <li>The packed weight, rounded up, not the weight of the item.</li>
+            <li>One handover type — collection or drop-off — on every quote.</li>
+            <li>One transit band, chosen from the deadline rather than the price.</li>
+            <li>The same declared value, or none, across the whole list.</li>
+            <li>A destination address exact enough to check against the service area shown at booking.</li>
+            <li>A note of who pays duty and tax if the parcel crosses a border.</li>
+        </ul>
+        <blockquote><p>An identical box does not cost the same at two carriers. The gap is usually <strong>chargeable weight</strong> and the surcharge list, not the driving.</p></blockquote>
+        <h2>Read the total, then decide</h2>
+        <p>Open the quote that matches your band and handover, then read downwards rather than at the headline: what is included, what is optional, what is collected later. Check the destination against the service area the page shows for the parcel you described — the only place the answer is current, and it can differ by size, weight and address. If the number still looks too good, the likely reason is a dimension entered optimistically.</p>
+        <div class="cta">
+            <p><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=b957SbWrFh5L9F4Jo57I5JbFZoKrEIhgqLxJ75QVVGqfiw7pGVQ3liNBWGJySLAC0rTOggOwe_bmC6mmMBHfVlwLc6tfskkPfbFHlEQ_c_c&new=https%3A%2F%2Fwww.parcelmonkey.com%2F" target="_blank" rel="sponsored nofollow noopener">Compare delivery companies</a></p>
+        </div>
+        <p>Service area, transit times and optional extras are confirmed at the point of quote for the parcel as you described it, so treat the page in front of you as the source rather than any summary.</p>
+        <p style="font-size:13px;color:#888;">Parcel Monkey 的內容與價格以官網即時顯示為準（<a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=b957SbWrFh5L9F4Jo57I5JbFZoKrEIhgqLxJ75QVVGqfiw7pGVQ3liNBWGJySLAC0rTOggOwe_bmC6mmMBHfVlwLc6tfskkPfbFHlEQ_c_c&new=https%3A%2F%2Fwww.parcelmonkey.com%2F" target="_blank" rel="sponsored nofollow noopener">官網</a>）。本站部分連結為聯盟連結，成交時我們可能獲得佣金，不影響你支付的價格。</p>
+        </div>
+    </main>
+
+<footer id="privacy">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ClearGoals Reviews</h4>
+                    <p>Independent product review site making buying decisions simpler. Real testing, honest verdicts, zero bias.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <a href="../index.html#guides">Tech &amp; Gadgets</a>
+                    <a href="../index.html#guides">Home &amp; Kitchen</a>
+                    <a href="../index.html#guides">Fitness &amp; Lifestyle</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#guides">All Reviews</a>
+                    <a href="../index.html#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2026 ClearGoals Reviews. All Rights Reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

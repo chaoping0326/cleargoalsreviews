@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sixity Auto: how to order the part that actually fits your car | ClearGoals Reviews</title>
+    <meta name="description" content="Sixity Auto promises a fitment guarantee and fast dispatch from three US warehouses: how to use the vehicle selector, pick a house brand or OEM, and buy kits.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --dark:#181C20;
+            --dark-mid:#22272D;
+            --teal:#0D9488;
+            --teal-light:#2DD4BF;
+            --teal-pale:#E6F7F4;
+            --coral:#E8725C;
+            --sand:#FAF9F7;
+            --sand-deep:#F0EDE8;
+            --white:#FFF;
+            --warm:#5C6370;
+            --muted:#9CA3AF;
+            --line:#E5E2DC;
+            --shadow:0 4px 16px rgba(24,28,32,0.07);
+            --shadow-lg:0 12px 36px rgba(24,28,32,0.12);
+            --t:all .3s ease;
+        }
+        body {
+            font-family:'Outfit',sans-serif;
+            background:var(--sand);
+            color:var(--warm);
+            line-height:1.9;
+        }
+        h1,h2,h3,h4 { font-family:'Lora',serif; color:var(--dark); }
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+        header {
+            position:sticky;
+            top:0;
+            z-index:999;
+            background:rgba(250,249,247,0.88);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--line);
+        }
+        .nav-wrap { display:flex; justify-content:space-between; align-items:center; height:68px; }
+        .logo {
+            font-family:'Outfit',sans-serif;
+            font-size:21px;
+            font-weight:700;
+            color:var(--dark);
+            text-decoration:none;
+            letter-spacing:-0.3px;
+        }
+        .logo span { color:var(--teal); }
+        .nav-links a {
+            color:var(--warm);
+            text-decoration:none;
+            margin-left:30px;
+            font-size:14px;
+            font-weight:500;
+            transition:var(--t);
+        }
+        .nav-links a:hover { color:var(--teal); }
+        .article-wrap { max-width:780px; margin:64px auto; }
+        .crumb { font-size:13px; color:var(--muted); margin-bottom:22px; }
+        .crumb a { color:var(--muted); text-decoration:none; }
+        .crumb a:hover { color:var(--teal); }
+        .pill {
+            display:inline-block;
+            background:var(--teal-pale);
+            color:var(--teal);
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1.2px;
+            padding:6px 16px;
+            border-radius:30px;
+            margin-bottom:16px;
+        }
+        .article-wrap h1 { font-size:38px; line-height:1.3; margin-bottom:22px; }
+        .standfirst {
+            font-size:17.5px;
+            color:var(--warm);
+            margin-bottom:30px;
+            padding-bottom:26px;
+            border-bottom:1px solid var(--line);
+        }
+        .meta { font-size:13px; color:var(--muted); margin-bottom:30px; }
+        .article-body p { font-size:16.5px; margin-bottom:20px; }
+        .article-body h2 { font-size:27px; margin:44px 0 14px; }
+        .article-body h3 { font-size:20px; margin:30px 0 10px; color:var(--dark); }
+        .article-body ul, .article-body ol { margin:0 0 22px 20px; }
+        .article-body li { margin-bottom:9px; font-size:16px; }
+        .article-body li strong, .article-body p strong { color:var(--dark); }
+        .article-body a:not(.btn-teal) {
+            color:var(--teal);
+            font-weight:600;
+            text-decoration:none;
+            border-bottom:1px solid rgba(13,148,136,0.3);
+        }
+        .article-body a:not(.btn-teal):hover { color:var(--teal-light); }
+        .note {
+            background:var(--teal-pale);
+            border-left:4px solid var(--teal);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .note strong { color:var(--teal); }
+        .note p { margin-bottom:0; }
+        .warn {
+            background:#FFF1EE;
+            border-left:4px solid var(--coral);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .warn strong { color:var(--coral); }
+        .warn p { margin-bottom:0; }
+        .card {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:28px 30px;
+            box-shadow:var(--shadow);
+            margin:28px 0;
+        }
+        .card h3 { margin-top:0; color:var(--teal); }
+        .card p:last-child { margin-bottom:0; }
+        table {
+            width:100%;
+            border-collapse:collapse;
+            margin:26px 0;
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:14px;
+            overflow:hidden;
+            font-size:15px;
+        }
+        th {
+            background:var(--sand-deep);
+            text-align:left;
+            padding:13px 16px;
+            font-family:'Outfit',sans-serif;
+            font-weight:700;
+            font-size:13px;
+            color:var(--dark);
+        }
+        td { padding:13px 16px; border-top:1px solid var(--line); }
+        td b { color:var(--teal); }
+        .verdict {
+            background:var(--dark);
+            border-radius:20px;
+            padding:34px;
+            margin:40px 0;
+        }
+        .verdict h3 { color:#fff; margin-top:0; }
+        .verdict .n {
+            font-family:'Lora',serif;
+            font-size:42px;
+            color:var(--teal-light);
+            margin-bottom:12px;
+        }
+        .verdict p { color:#C6CAD0; margin-bottom:0; font-size:16px; }
+        .verdict p + p { margin-top:12px; }
+        .cta {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:22px;
+            padding:38px 32px;
+            text-align:center;
+            margin:40px 0;
+            box-shadow:var(--shadow-lg);
+        }
+        .cta h3 { margin-top:0; font-size:24px; }
+        .cta p { color:var(--muted); font-size:15px; margin-bottom:22px; }
+        .btn-teal {
+            display:inline-block;
+            background:var(--teal);
+            color:#fff;
+            padding:14px 34px;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:14px;
+            box-shadow:0 4px 16px rgba(13,148,136,0.25);
+            transition:var(--t);
+        }
+        .btn-teal:hover { background:var(--teal-light); transform:translateY(-3px); }
+        footer { background:var(--dark); padding:56px 0 28px; margin-top:80px; }
+        .footer-grid {
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 1fr;
+            gap:40px;
+            margin-bottom:44px;
+        }
+        .footer-col h4 {
+            color:#fff;
+            margin-bottom:16px;
+            font-family:'Outfit',sans-serif;
+            font-size:16px;
+            font-weight:700;
+        }
+        .footer-col p { color:var(--muted); font-size:14px; }
+        .footer-col a {
+            display:block;
+            color:var(--muted);
+            text-decoration:none;
+            margin-bottom:10px;
+            font-size:14px;
+            transition:var(--t);
+        }
+        .footer-col a:hover { color:var(--teal-light); }
+        .copyright {
+            text-align:center;
+            color:#4A4E56;
+            font-size:13px;
+            padding-top:20px;
+            border-top:1px solid rgba(255,255,255,0.06);
+        }
+        @media(max-width:992px) { .footer-grid { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:640px) {
+            .article-wrap h1 { font-size:27px; }
+            .footer-grid { grid-template-columns:1fr; }
+            .nav-links { display:none; }
+            table { font-size:13.5px; }
+            th,td { padding:10px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="../index.html" class="logo">Clear<span>Goals</span></a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">Reviews</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container article-wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Reviews</a> / Sixityauto guide</div>
+        <span class="pill">Automotive</span>
+        <h1>Sixity Auto: how to order the part that actually fits your car</h1>
+        <p class="standfirst">The most expensive car part is the one that does not fit. Anyone who has ordered a brake component by eyeballing a listing knows the sequence: the part arrives, the car is on stands, the bracket is two millimetres off, and the weekend is gone. Sixity Auto is built around that specific failure — the homepage puts a vehicle selector above everything else and states a 100% fitment guarantee, which means the catalogue is arranged to answer “does this fit my car” before it answers “what do you sell”.</p>
+        <div class="meta">June 12, 2026 &middot; 7 min read</div>
+
+        <div class="article-body">
+        <h2>Start with the vehicle, not the category</h2>
+        <p>The category grid is the tempting entry point — fifteen tiles from spark plugs to lift supports — but it is the wrong place to begin. The site itself says that if you use the vehicle selector at the top of the page, you will only be shown parts that fit. That single step removes the largest source of returns, and it changes what the rest of the page means: a category is a warehouse aisle, a vehicle-filtered list is a shortlist. If you already know the part number, search it; if you know the symptom, start with the vehicle and then pick the category.</p>
+        <h2>What the catalogue covers</h2>
+        <table>
+            <thead><tr><th>Category</th><th>Symptom or job</th><th>House brand</th><th>Buy it when</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>Spark plugs</td><td>misfire, rough idle, poor starts</td><td>no — Autolite, DENSO, NGK, Champion</td><td>as a full set, not one plug</td></tr>
+            <tr>
+            <td>Ignition coils</td><td>single-cylinder misfire, code set</td><td>yes</td><td>after the plug has been ruled out</td></tr>
+            <tr>
+            <td>Timing belt kit with water pump</td><td>scheduled service, coolant leak</td><td>no — Gates, Dayco, AISIN</td><td>as the kit, not the belt alone</td></tr>
+            <tr>
+            <td>Shocks and struts</td><td>bounce, nose dive, uneven tyre wear</td><td>yes</td><td>in pairs, per axle</td></tr>
+            <tr>
+            <td>Bearings and hub assembly</td><td>wheel noise that changes with speed</td><td>yes</td><td>as the complete hub, not the bearing</td></tr>
+            <tr>
+            <td>Sensors</td><td>check-engine light, emissions fault</td><td>no — NTK</td><td>after reading the code, never before</td></tr>
+            </tbody>
+        </table>
+        <p>Full range and current prices: <a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=92a4PcRLarayH0IWMNe8P3qPH24kvwVGB47EpYIcLr0_aZQrehGt1IbCLRFyovhLytYEMThLXkUQTU8Rms7IGQbYBBXVRL3ixYZOoig_c_c&new=https%3A%2F%2Fwww.sixityauto.com%2F" target="_blank" rel="sponsored nofollow noopener">Shop Sixityauto</a>.</p>
+        <p>The pattern is the useful part. Where a part is a wear item with a straightforward fit — shocks, hubs, spacers, coils — a house brand sits alongside the name brands, so you can compare. Where it is a calibration or a safety-critical service item — plugs, sensors, timing components — the page lists specialists instead. That split tells you where to spend and where to save.</p>
+        <h2>House brand or name brand</h2>
+        <p>Sixity's own range covers wheel spacers and adapters, CV axles, wheel bearings, ignition coils and shocks and struts. A house brand makes sense here because the fitment is mechanical rather than electronic and the price gap is real. The categories where you should not compromise are the ones that set engine behaviour — plugs, coils matched to a plug, sensors that report to the ECU — because a marginal part there produces a fault code that looks like a different problem. Buy the house brand for suspension and drivetrain wear, buy the specialist for anything that talks to the computer.</p>
+        <h2>Kits: the timing belt decision</h2>
+        <p>The timing belt listing on the homepage is a kit with a water pump, sold under Gates, Dayco and AISIN. This is the one place where buying the cheaper individual part is almost always the wrong economy: the belt and the pump share the same labour, so replacing the belt alone and returning for the pump later costs the job twice. The same logic applies to hub assemblies — the bearing alone requires the same disassembly as the whole hub — and to shocks, where a single unit replaced on one side leaves the car with mismatched damping.</p>
+        <h2>Where it ships from, and why that matters</h2>
+        <p>The site states warehouses in Indiana, Pennsylvania and California, and that 99% of orders ship within one business day. Three locations is not a marketing detail — it is the difference between a part that arrives before the weekend and one that arrives after it, because a coast-to-coast shipment from a single warehouse adds days. Mid-repair, the useful question is not “is it in stock” but “does it ship from the warehouse nearest me”. Order before the cut-off, and treat the one-business-day claim as the promise and the transit time as the variable.</p>
+        <h2>Five checks before you add to cart</h2>
+        <ul>
+            <li>Use the vehicle selector first: the site filters to parts that fit, so a manually found listing is the riskier route.</li>
+            <li>Check whether the listing is the assembly or the component — a hub versus a bearing is a different job.</li>
+            <li>For timed service work, price the kit against the individual parts and add the labour you would repeat.</li>
+            <li>Read the code before buying a sensor; a misfire code can be a plug, a coil or a connector.</li>
+            <li>Confirm the return route for the fitment guarantee before the car goes on stands, not after.</li>
+        </ul>
+        <h2>Reading the reviews correctly</h2>
+        <p>The review block on the homepage is dated and specific, which makes it more useful than a star average: reviewers in mid-November 2026 mention next-day delivery, an exact order delivered in three days, and parts found without help. The page also carries a 2026 Customer Choice Award from SmartCustomer and a Top Quality Store badge from Google, and the company describes itself as part of Proximity Group with over 20 years in business and over 10 million parts shipped. None of that tells you whether a specific hub fits a specific trim — only the selector does — but it does tell you the dispatch and support side is not the risk.</p>
+        <blockquote><p>A fitment guarantee is not a promise that the part is right. It is a promise that if it is wrong, the argument is short.</p></blockquote>
+        <h2>What not to order online</h2>
+        <p>Three things are worth doing elsewhere. Anything that needs coding to the car — some electronic modules — is better handled where the tool is. A part you cannot identify with certainty from the vehicle selector is a phone call to the US-based support team, not a guess. And if the repair is your only transport, order the complete assembly rather than the component, because the second shipment is the one that costs you a day. The 10% military discount is worth checking before checkout if it applies to you, but it does not change which part is correct.</p>
+        <div class="cta">
+            <p><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=92a4PcRLarayH0IWMNe8P3qPH24kvwVGB47EpYIcLr0_aZQrehGt1IbCLRFyovhLytYEMThLXkUQTU8Rms7IGQbYBBXVRL3ixYZOoig_c_c&new=https%3A%2F%2Fwww.sixityauto.com%2F" target="_blank" rel="sponsored nofollow noopener">Shop Sixity Auto parts</a></p>
+        </div>
+        <p>Categories, brands, warehouse locations and the service claims here are taken from the current homepage and its FAQ block; the fitting table reflects how the site groups house-brand and specialist ranges, not a test of any individual part. Stock and dispatch times change, so confirm at checkout.</p>
+        <p style="font-size:13px;color:#888;">Sixityauto 的內容與價格以官網即時顯示為準（<a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=92a4PcRLarayH0IWMNe8P3qPH24kvwVGB47EpYIcLr0_aZQrehGt1IbCLRFyovhLytYEMThLXkUQTU8Rms7IGQbYBBXVRL3ixYZOoig_c_c&new=https%3A%2F%2Fwww.sixityauto.com%2F" target="_blank" rel="sponsored nofollow noopener">官網</a>）。本站部分連結為聯盟連結，成交時我們可能獲得佣金，不影響你支付的價格。</p>
+        </div>
+    </main>
+
+<footer id="privacy">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ClearGoals Reviews</h4>
+                    <p>Independent product review site making buying decisions simpler. Real testing, honest verdicts, zero bias.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <a href="../index.html#guides">Tech &amp; Gadgets</a>
+                    <a href="../index.html#guides">Home &amp; Kitchen</a>
+                    <a href="../index.html#guides">Fitness &amp; Lifestyle</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#guides">All Reviews</a>
+                    <a href="../index.html#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2026 ClearGoals Reviews. All Rights Reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLUETTI for a Home Outage: Load Order Before Capacity | ClearGoals Reviews</title>
+    <meta name="description" content="A power station is bought for the hours after the lights go out. How to rank loads, size the fridge, and choose between capacity, panels and a battery.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --dark:#181C20;
+            --dark-mid:#22272D;
+            --teal:#0D9488;
+            --teal-light:#2DD4BF;
+            --teal-pale:#E6F7F4;
+            --coral:#E8725C;
+            --sand:#FAF9F7;
+            --sand-deep:#F0EDE8;
+            --white:#FFF;
+            --warm:#5C6370;
+            --muted:#9CA3AF;
+            --line:#E5E2DC;
+            --shadow:0 4px 16px rgba(24,28,32,0.07);
+            --shadow-lg:0 12px 36px rgba(24,28,32,0.12);
+            --t:all .3s ease;
+        }
+        body {
+            font-family:'Outfit',sans-serif;
+            background:var(--sand);
+            color:var(--warm);
+            line-height:1.9;
+        }
+        h1,h2,h3,h4 { font-family:'Lora',serif; color:var(--dark); }
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+        header {
+            position:sticky;
+            top:0;
+            z-index:999;
+            background:rgba(250,249,247,0.88);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--line);
+        }
+        .nav-wrap { display:flex; justify-content:space-between; align-items:center; height:68px; }
+        .logo {
+            font-family:'Outfit',sans-serif;
+            font-size:21px;
+            font-weight:700;
+            color:var(--dark);
+            text-decoration:none;
+            letter-spacing:-0.3px;
+        }
+        .logo span { color:var(--teal); }
+        .nav-links a {
+            color:var(--warm);
+            text-decoration:none;
+            margin-left:30px;
+            font-size:14px;
+            font-weight:500;
+            transition:var(--t);
+        }
+        .nav-links a:hover { color:var(--teal); }
+        .article-wrap { max-width:780px; margin:64px auto; }
+        .crumb { font-size:13px; color:var(--muted); margin-bottom:22px; }
+        .crumb a { color:var(--muted); text-decoration:none; }
+        .crumb a:hover { color:var(--teal); }
+        .pill {
+            display:inline-block;
+            background:var(--teal-pale);
+            color:var(--teal);
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1.2px;
+            padding:6px 16px;
+            border-radius:30px;
+            margin-bottom:16px;
+        }
+        .article-wrap h1 { font-size:38px; line-height:1.3; margin-bottom:22px; }
+        .standfirst {
+            font-size:17.5px;
+            color:var(--warm);
+            margin-bottom:30px;
+            padding-bottom:26px;
+            border-bottom:1px solid var(--line);
+        }
+        .meta { font-size:13px; color:var(--muted); margin-bottom:30px; }
+        .article-body p { font-size:16.5px; margin-bottom:20px; }
+        .article-body h2 { font-size:27px; margin:44px 0 14px; }
+        .article-body h3 { font-size:20px; margin:30px 0 10px; color:var(--dark); }
+        .article-body ul, .article-body ol { margin:0 0 22px 20px; }
+        .article-body li { margin-bottom:9px; font-size:16px; }
+        .article-body li strong, .article-body p strong { color:var(--dark); }
+        .article-body a:not(.btn-teal) {
+            color:var(--teal);
+            font-weight:600;
+            text-decoration:none;
+            border-bottom:1px solid rgba(13,148,136,0.3);
+        }
+        .article-body a:not(.btn-teal):hover { color:var(--teal-light); }
+        .note {
+            background:var(--teal-pale);
+            border-left:4px solid var(--teal);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .note strong { color:var(--teal); }
+        .note p { margin-bottom:0; }
+        .warn {
+            background:#FFF1EE;
+            border-left:4px solid var(--coral);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .warn strong { color:var(--coral); }
+        .warn p { margin-bottom:0; }
+        .card {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:28px 30px;
+            box-shadow:var(--shadow);
+            margin:28px 0;
+        }
+        .card h3 { margin-top:0; color:var(--teal); }
+        .card p:last-child { margin-bottom:0; }
+        table {
+            width:100%;
+            border-collapse:collapse;
+            margin:26px 0;
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:14px;
+            overflow:hidden;
+            font-size:15px;
+        }
+        th {
+            background:var(--sand-deep);
+            text-align:left;
+            padding:13px 16px;
+            font-family:'Outfit',sans-serif;
+            font-weight:700;
+            font-size:13px;
+            color:var(--dark);
+        }
+        td { padding:13px 16px; border-top:1px solid var(--line); }
+        td b { color:var(--teal); }
+        .verdict {
+            background:var(--dark);
+            border-radius:20px;
+            padding:34px;
+            margin:40px 0;
+        }
+        .verdict h3 { color:#fff; margin-top:0; }
+        .verdict .n {
+            font-family:'Lora',serif;
+            font-size:42px;
+            color:var(--teal-light);
+            margin-bottom:12px;
+        }
+        .verdict p { color:#C6CAD0; margin-bottom:0; font-size:16px; }
+        .verdict p + p { margin-top:12px; }
+        .cta {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:22px;
+            padding:38px 32px;
+            text-align:center;
+            margin:40px 0;
+            box-shadow:var(--shadow-lg);
+        }
+        .cta h3 { margin-top:0; font-size:24px; }
+        .cta p { color:var(--muted); font-size:15px; margin-bottom:22px; }
+        .btn-teal {
+            display:inline-block;
+            background:var(--teal);
+            color:#fff;
+            padding:14px 34px;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:14px;
+            box-shadow:0 4px 16px rgba(13,148,136,0.25);
+            transition:var(--t);
+        }
+        .btn-teal:hover { background:var(--teal-light); transform:translateY(-3px); }
+        footer { background:var(--dark); padding:56px 0 28px; margin-top:80px; }
+        .footer-grid {
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 1fr;
+            gap:40px;
+            margin-bottom:44px;
+        }
+        .footer-col h4 {
+            color:#fff;
+            margin-bottom:16px;
+            font-family:'Outfit',sans-serif;
+            font-size:16px;
+            font-weight:700;
+        }
+        .footer-col p { color:var(--muted); font-size:14px; }
+        .footer-col a {
+            display:block;
+            color:var(--muted);
+            text-decoration:none;
+            margin-bottom:10px;
+            font-size:14px;
+            transition:var(--t);
+        }
+        .footer-col a:hover { color:var(--teal-light); }
+        .copyright {
+            text-align:center;
+            color:#4A4E56;
+            font-size:13px;
+            padding-top:20px;
+            border-top:1px solid rgba(255,255,255,0.06);
+        }
+        @media(max-width:992px) { .footer-grid { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:640px) {
+            .article-wrap h1 { font-size:27px; }
+            .footer-grid { grid-template-columns:1fr; }
+            .nav-links { display:none; }
+            table { font-size:13.5px; }
+            th,td { padding:10px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="../index.html" class="logo">Clear<span>Goals</span></a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">Reviews</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container article-wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Reviews</a> / Bluettipower guide</div>
+        <span class="pill">Lifestyle</span>
+        <h1>BLUETTI for a Home Outage: Load Order Before Capacity</h1>
+        <p class="standfirst">The store page asks the question most buyers are too polite to ask: can a portable power station run your coffee maker? It is a good question because it is the wrong first question. Coffee is a four-minute load. A fridge is a fourteen-hour load, and it is the one that decides what an outage actually costs you. Buy for the fourteen hours and the coffee takes care of itself.</p>
+        <div class="meta">October 26, 2026 &middot; 7 min read</div>
+
+        <div class="article-body">
+        <h2>Rank the Loads Before You Rank the Models</h2>
+        <p>Write down what you would plug in, in the order you would miss it. Almost everyone lands on the same list: the refrigerator first, then lights and the router, then a phone charger, then something for heat or hot water. The first item is a compressor, which means a startup surge well above its running draw. The middle items are small and continuous. The last item is usually the largest continuous draw in the house and the one that makes a portable station impractical. Deciding which of those four tiers you insist on is the whole purchase; the model list is downstream of it.</p>
+        <h2>Four Tiers, Four Decisions</h2>
+        <table>
+            <thead><tr><th>Tier</th><th>What it covers</th><th>What it needs</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>1. Fridge only</td><td>The one load that spoils</td><td>Surge headroom, then hours</td></tr>
+            <tr>
+            <td>2. Fridge plus essentials</td><td>Lights, router, phones</td><td>A little more capacity, not more watts</td></tr>
+            <tr>
+            <td>3. Plus one hot appliance</td><td>Kettle, coffee maker, microwave</td><td>A high continuous rating for a short time</td></tr>
+            <tr>
+            <td>4. Whole-home circuits</td><td>Furnace, well pump, panels</td><td>An installed system, not a portable one</td></tr>
+            </tbody>
+        </table>
+        <p>Full range and current prices: <a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=0edfud_bq1BOjWFJlFRXT3qo6lvxl1l9Zt3OQzbp6rrtQXQT5dMxQBScs7F9UvhqcSF6oA8rVTXFw6sR_b9GwbvntULidNDJYI3_btaIA_c_c&new=https%3A%2F%2Fwww.bluettipower.com" target="_blank" rel="sponsored nofollow noopener">Shop Bluettipower</a>.</p>
+        <p>Tiers one and two are where portable stations live, and the difference between them is capacity rather than output. Tier three is where people buy too little: a kettle and a coffee maker are resistive loads that sit at their rated wattage for minutes, so they need a station whose continuous rating clears them, not one with a large battery. Tier four is not a station at all, and the <strong>10kWh RV Kit</strong> at <strong>$5,499</strong> on the same page is a reminder that the store sells installed capacity too.</p>
+        <h2>Size the Fridge Honestly</h2>
+        <p>A modern fridge cycles rather than runs, which is why the daily figure is far lower than the label suggests, but the startup surge is where cheap stations fail. Look for the running wattage on the appliance plate, assume the surge is several times that, and buy a station that clears the surge with something in reserve. That is the argument for the <strong>BLUETTI Elite 300</strong> at <strong>$1,199</strong>: 2,400W and 3,014Wh is enough for a fridge with room to start it, plus the router and lights, without paying for output you will not use. The <strong>Elite 400</strong> at <strong>$1,499</strong> buys 3,840Wh for the same money and less output, which is the right trade if your concern is a long outage and not a big motor.</p>
+        <h2>The FridgePower Section Is the Real Answer</h2>
+        <p>The page gives refrigeration its own block, <strong>FridgePower Battery Backup for Refrigerator</strong>, and if your reason for shopping is a power cut that threatens food, that is the section to read first. Backup for a fridge is a different design problem from camping: it runs unattended, it sits in a warm room, and it needs to recharge without you watching it. Those three constraints matter more than peak output, and they are the reason a station paired with panels beats a larger station with no panels for this specific job.</p>
+        <h2>Add Panels or Add a Battery</h2>
+        <p>These are not the same purchase, and the page prices both. Adding a battery raises the ceiling on one outage; adding panels lowers how long the outage can last before you run out. The <strong>Apex 200</strong> at <strong>$1,099</strong> extended to <strong>$2,199</strong> with one <strong>B300K</strong> and <strong>$3,199</strong> with two is the clearest example of the first route: one station, more hours, same output. Panels are the second route. For a fridge backup the panels are usually the better buy, because a fridge load is small and steady and the sun comes back every morning even when the grid does not.</p>
+        <h2>Where to Put It, and What to Skip</h2>
+        <p>Skip anything that needs an electrician unless you have already booked one. Skip a second station: two units do not share a load, so a single station with an expansion battery covers more than two small ones. Skip the largest capacity if your only load is a fridge and a router. And skip the assumption that a bigger number on the box means a safer house — placement, ventilation and a charged battery matter more than the headline specification, and a station left in a cold garage on the day of the outage is a very expensive box. The page's own framing — power goes off, life goes on — is a promise about behaviour, not about numbers, and behaviour is what you are actually arranging when you decide where the unit sits and whether it is charged.</p>
+        <h2>A Short Checklist Before You Order</h2>
+        <ul>
+            <li>Find the running wattage on the fridge plate and add headroom for the surge.</li>
+            <li>Decide whether you are buying hours or output — they are priced separately here.</li>
+            <li>Choose the room the station will live in, and check it is dry and ventilated.</li>
+            <li>Decide whether panels are realistic; if you have no direct sun, buy capacity instead.</li>
+            <li>Check the current bundle contents, because the accessories change between promotions.</li>
+        </ul>
+        <blockquote><p>An outage is not a watts problem, it is a duration problem. Buy the hours first and the appliances will follow.</p></blockquote>
+        <h2>The Short Version</h2>
+        <p>Rank your loads, size the fridge with surge headroom, pick capacity over output if your outage is long rather than heavy, and put the money into panels before a second station. Confirm current pricing and bundle contents on the product page, since the store rotates its promotions and its accessories.</p>
+        <div class="cta">
+            <p><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=0edfud_bq1BOjWFJlFRXT3qo6lvxl1l9Zt3OQzbp6rrtQXQT5dMxQBScs7F9UvhqcSF6oA8rVTXFw6sR_b9GwbvntULidNDJYI3_btaIA_c_c&new=https%3A%2F%2Fwww.bluettipower.com" target="_blank" rel="sponsored nofollow noopener">Shop BLUETTI</a></p>
+        </div>
+        <p>The model names, specifications and prices here were read from the US storefront, including its FridgePower, Most Popular and Black Friday Early Access sections and the page's own note about running a coffee maker. Appliance load figures depend on your own equipment, so check the plate on the appliance before choosing a unit.</p>
+        <p style="font-size:13px;color:#888;">Bluettipower 的內容與價格以官網即時顯示為準（<a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=0edfud_bq1BOjWFJlFRXT3qo6lvxl1l9Zt3OQzbp6rrtQXQT5dMxQBScs7F9UvhqcSF6oA8rVTXFw6sR_b9GwbvntULidNDJYI3_btaIA_c_c&new=https%3A%2F%2Fwww.bluettipower.com" target="_blank" rel="sponsored nofollow noopener">官網</a>）。本站部分連結為聯盟連結，成交時我們可能獲得佣金，不影響你支付的價格。</p>
+        </div>
+    </main>
+
+<footer id="privacy">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ClearGoals Reviews</h4>
+                    <p>Independent product review site making buying decisions simpler. Real testing, honest verdicts, zero bias.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <a href="../index.html#guides">Tech &amp; Gadgets</a>
+                    <a href="../index.html#guides">Home &amp; Kitchen</a>
+                    <a href="../index.html#guides">Fitness &amp; Lifestyle</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#guides">All Reviews</a>
+                    <a href="../index.html#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2026 ClearGoals Reviews. All Rights Reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>
