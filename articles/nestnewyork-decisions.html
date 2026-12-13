@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEST New York: a candle buying order from $23 to $245 | ClearGoals Reviews</title>
+    <meta name="description" content="NEST New York lists candles from $23 to $245. How the votive, classic, three-wick and reed diffuser differ, which sets beat the singles, and what to skip.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --dark:#181C20;
+            --dark-mid:#22272D;
+            --teal:#0D9488;
+            --teal-light:#2DD4BF;
+            --teal-pale:#E6F7F4;
+            --coral:#E8725C;
+            --sand:#FAF9F7;
+            --sand-deep:#F0EDE8;
+            --white:#FFF;
+            --warm:#5C6370;
+            --muted:#9CA3AF;
+            --line:#E5E2DC;
+            --shadow:0 4px 16px rgba(24,28,32,0.07);
+            --shadow-lg:0 12px 36px rgba(24,28,32,0.12);
+            --t:all .3s ease;
+        }
+        body {
+            font-family:'Outfit',sans-serif;
+            background:var(--sand);
+            color:var(--warm);
+            line-height:1.9;
+        }
+        h1,h2,h3,h4 { font-family:'Lora',serif; color:var(--dark); }
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+        header {
+            position:sticky;
+            top:0;
+            z-index:999;
+            background:rgba(250,249,247,0.88);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--line);
+        }
+        .nav-wrap { display:flex; justify-content:space-between; align-items:center; height:68px; }
+        .logo {
+            font-family:'Outfit',sans-serif;
+            font-size:21px;
+            font-weight:700;
+            color:var(--dark);
+            text-decoration:none;
+            letter-spacing:-0.3px;
+        }
+        .logo span { color:var(--teal); }
+        .nav-links a {
+            color:var(--warm);
+            text-decoration:none;
+            margin-left:30px;
+            font-size:14px;
+            font-weight:500;
+            transition:var(--t);
+        }
+        .nav-links a:hover { color:var(--teal); }
+        .article-wrap { max-width:780px; margin:64px auto; }
+        .crumb { font-size:13px; color:var(--muted); margin-bottom:22px; }
+        .crumb a { color:var(--muted); text-decoration:none; }
+        .crumb a:hover { color:var(--teal); }
+        .pill {
+            display:inline-block;
+            background:var(--teal-pale);
+            color:var(--teal);
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1.2px;
+            padding:6px 16px;
+            border-radius:30px;
+            margin-bottom:16px;
+        }
+        .article-wrap h1 { font-size:38px; line-height:1.3; margin-bottom:22px; }
+        .standfirst {
+            font-size:17.5px;
+            color:var(--warm);
+            margin-bottom:30px;
+            padding-bottom:26px;
+            border-bottom:1px solid var(--line);
+        }
+        .meta { font-size:13px; color:var(--muted); margin-bottom:30px; }
+        .article-body p { font-size:16.5px; margin-bottom:20px; }
+        .article-body h2 { font-size:27px; margin:44px 0 14px; }
+        .article-body h3 { font-size:20px; margin:30px 0 10px; color:var(--dark); }
+        .article-body ul, .article-body ol { margin:0 0 22px 20px; }
+        .article-body li { margin-bottom:9px; font-size:16px; }
+        .article-body li strong, .article-body p strong { color:var(--dark); }
+        .article-body a:not(.btn-teal) {
+            color:var(--teal);
+            font-weight:600;
+            text-decoration:none;
+            border-bottom:1px solid rgba(13,148,136,0.3);
+        }
+        .article-body a:not(.btn-teal):hover { color:var(--teal-light); }
+        .note {
+            background:var(--teal-pale);
+            border-left:4px solid var(--teal);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .note strong { color:var(--teal); }
+        .note p { margin-bottom:0; }
+        .warn {
+            background:#FFF1EE;
+            border-left:4px solid var(--coral);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .warn strong { color:var(--coral); }
+        .warn p { margin-bottom:0; }
+        .card {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:28px 30px;
+            box-shadow:var(--shadow);
+            margin:28px 0;
+        }
+        .card h3 { margin-top:0; color:var(--teal); }
+        .card p:last-child { margin-bottom:0; }
+        table {
+            width:100%;
+            border-collapse:collapse;
+            margin:26px 0;
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:14px;
+            overflow:hidden;
+            font-size:15px;
+        }
+        th {
+            background:var(--sand-deep);
+            text-align:left;
+            padding:13px 16px;
+            font-family:'Outfit',sans-serif;
+            font-weight:700;
+            font-size:13px;
+            color:var(--dark);
+        }
+        td { padding:13px 16px; border-top:1px solid var(--line); }
+        td b { color:var(--teal); }
+        .verdict {
+            background:var(--dark);
+            border-radius:20px;
+            padding:34px;
+            margin:40px 0;
+        }
+        .verdict h3 { color:#fff; margin-top:0; }
+        .verdict .n {
+            font-family:'Lora',serif;
+            font-size:42px;
+            color:var(--teal-light);
+            margin-bottom:12px;
+        }
+        .verdict p { color:#C6CAD0; margin-bottom:0; font-size:16px; }
+        .verdict p + p { margin-top:12px; }
+        .cta {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:22px;
+            padding:38px 32px;
+            text-align:center;
+            margin:40px 0;
+            box-shadow:var(--shadow-lg);
+        }
+        .cta h3 { margin-top:0; font-size:24px; }
+        .cta p { color:var(--muted); font-size:15px; margin-bottom:22px; }
+        .btn-teal {
+            display:inline-block;
+            background:var(--teal);
+            color:#fff;
+            padding:14px 34px;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:14px;
+            box-shadow:0 4px 16px rgba(13,148,136,0.25);
+            transition:var(--t);
+        }
+        .btn-teal:hover { background:var(--teal-light); transform:translateY(-3px); }
+        footer { background:var(--dark); padding:56px 0 28px; margin-top:80px; }
+        .footer-grid {
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 1fr;
+            gap:40px;
+            margin-bottom:44px;
+        }
+        .footer-col h4 {
+            color:#fff;
+            margin-bottom:16px;
+            font-family:'Outfit',sans-serif;
+            font-size:16px;
+            font-weight:700;
+        }
+        .footer-col p { color:var(--muted); font-size:14px; }
+        .footer-col a {
+            display:block;
+            color:var(--muted);
+            text-decoration:none;
+            margin-bottom:10px;
+            font-size:14px;
+            transition:var(--t);
+        }
+        .footer-col a:hover { color:var(--teal-light); }
+        .copyright {
+            text-align:center;
+            color:#4A4E56;
+            font-size:13px;
+            padding-top:20px;
+            border-top:1px solid rgba(255,255,255,0.06);
+        }
+        @media(max-width:992px) { .footer-grid { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:640px) {
+            .article-wrap h1 { font-size:27px; }
+            .footer-grid { grid-template-columns:1fr; }
+            .nav-links { display:none; }
+            table { font-size:13.5px; }
+            th,td { padding:10px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="../index.html" class="logo">Clear<span>Goals</span></a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">Reviews</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container article-wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Reviews</a> / Nestnewyork guide</div>
+        <span class="pill">Home Fragrance</span>
+        <h1>NEST New York: a candle buying order from $23 to $245</h1>
+        <p class="standfirst">The ladder in the NEST New York shop runs from <strong>$23</strong> for a votive to <strong>$245</strong> for a 500 ml reed diffuser, and that ladder is a better guide through the catalogue than the scent names are. Four formats do almost all of the work — the votive, the classic candle at <strong>$52</strong>, the three-wick at <strong>$92</strong> and the reed diffuser — with sets and one luxury candle wrapped around them. Once you read the shop this way, the choices collapse into three questions: how big is the room, do you want a flame or not, and is this a scent you will still want next winter.</p>
+        <div class="meta">September 27, 2026 &middot; 7 min read</div>
+
+        <div class="article-body">
+        <h2>Test a scent at $23, not at $52</h2>
+        <p>The Holiday Votive Candle at <strong>$23</strong> costs less than half of the Holiday Classic Candle at <strong>$52</strong>, which makes it the cheapest way to find out how a NEST scent behaves in your own rooms. Treat it as a trial rather than a bargain: two votives cost more than forty dollars and still give you a smaller flame than one classic candle, so if you already know the direction is right, skip the trial and buy the $52 size. One votive per scent family you are curious about, then move up.</p>
+        <h2>The formats, and what each one is for</h2>
+        <table>
+            <thead><tr><th>Format</th><th>Example from the list</th><th>Price</th><th>Use it when</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>Votive</td><td>Holiday Votive Candle</td><td>$23</td><td>you want to test a scent family</td></tr>
+            <tr>
+            <td>Classic candle</td><td>Holiday Classic Candle, Winter Chai Classic Candle, Birchwood Pine Gold Classic Candle</td><td>$52</td><td>one room, one scent, bought again</td></tr>
+            <tr>
+            <td>Three-wick</td><td>Birchwood Pine Silver 3-Wick Candle, Holiday 3-Wick Candle</td><td>$92</td><td>a large or open-plan room</td></tr>
+            <tr>
+            <td>Luxury candle</td><td>Holiday Luxury Candle</td><td>$150</td><td>one gift that has to look generous</td></tr>
+            <tr>
+            <td>Reed diffuser</td><td>Holiday Reed Diffuser, VOYAGES Winter Soiree 500 ml</td><td>$68 / $245</td><td>scent without a flame</td></tr>
+            <tr>
+            <td>Set</td><td>Fall Favorites Classic Candle Duo, Wellness Classic Candle Trio Set</td><td>$60 / $120</td><td>two or three rooms from one order</td></tr>
+            </tbody>
+        </table>
+        <p>Full range and current prices: <a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=9ca9IpjsNniXCp7DwBmV_b2RTAQj6H_bNNuCx714YPl2bDz1CaijuG1RZZYxDumO9Hq8fmVW80n0qRVQdXV3Ys68N5BCP_a6u3ySVyYqg_c_c&new=https%3A%2F%2Fwww.nestnewyork.com%2F" target="_blank" rel="sponsored nofollow noopener">Shop Nestnewyork</a>.</p>
+        <h2>Sets are where the discounts actually are</h2>
+        <p>Three sets are listed at <strong>$60</strong> — Holiday and Birchwood Pine, Holiday and Winter Chai, and the Fall Favorites duo — and against a single classic candle at $52 that works out to roughly $30 per candle. The Wellness trio at <strong>$120</strong>, marked down from $150, is the same arithmetic in threes. The Holiday Luxury Candle at <strong>$150</strong> is the opposite case: one large candle, priced as a present rather than as a rate, and the Festive set at <strong>$208</strong> is the biggest box here — count how many candles it holds before treating it as the value option. The sharpest cut on the page is not a set at all but the pair marked $124 down to <strong>$103</strong> and the luxury candle marked $235 down to $150, so check the struck-through figure on each item rather than trusting the headline offer.</p>
+        <h2>Seasonal names, and the one that repeats</h2>
+        <p>Holiday and Winter Chai are seasonal names, and they appear across the range — a classic candle, a three-wick, a votive and a reed diffuser — which is convenient if you already know you like that direction. Birchwood Pine is the more interesting one, because it is sold in three formats at once: a gold classic candle at <strong>$52</strong>, a silver three-wick at <strong>$92</strong> and inside a $60 pair. That is the scent you can live with across a year instead of six weeks, and the shop keeps an Archives section where a discontinued scent tends to reappear. The page also carries a scheduled message prompt, so a gift can be timed rather than sent the day you order it.</p>
+        <h2>What to skip</h2>
+        <ul>
+            <li>Skip the 500 ml VOYAGES diffuser at $245 as a first purchase: it is the most expensive item listed here, and a reed diffuser commits a whole room to one scent for months.</li>
+            <li>Skip a $92 three-wick if the room is small. The $52 classic carries the same scent for a little over half the price.</li>
+            <li>Do not buy two $60 pairs that share a scent; the pairs overlap heavily with the single candles, and you end up with three versions of the same holiday smell.</li>
+            <li>Check the original price before adding anything: the page strikes through $124 next to $103, so the size of the markdown varies enormously by item.</li>
+        </ul>
+        <h2>The part of the page without prices</h2>
+        <p>Not everything here is a candle. The page frames itself as a gifting guide, keeps a section for scent you wear, and asks when a message should be sent — but the wearable items in the list we could read carry no prices, so treat that section as a browse rather than a budget line and check the item page before assuming a body fragrance costs what a candle costs. Shipping is advertised as free on all orders with exclusions, which is the one line worth re-reading at checkout if your basket mixes candles with anything else.</p>
+        <p>Gifting is where the ladder pays off twice. The <strong>$23</strong> votive is the only item cheap enough to buy in threes for a table, the $60 pair is the housewarming unit, and the $150 luxury candle exists for the one person you want to impress rather than the eight you want to include. Three votives at $69 and one pair at $60 cover four gifts for less than the single luxury candle, which is the arithmetic the shop's own gifting framing invites you to do.</p>
+        <blockquote><p>Buy the format you will actually light on a Tuesday; everything else is packaging with a scent.</p></blockquote>
+        <h2>The order to buy in</h2>
+        <p>Start with one votive of the scent you think you want, move to the $52 classic in the room where you spend your evenings, and let a $60 pair be the moment you stop buying singles. The three-wick and the diffuser only earn their prices after that first candle has burned down and you still like the smell, which is also the point at which a $245 diffuser stops being a gamble and becomes a refill decision.</p>
+        <div class="cta">
+            <p><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=9ca9IpjsNniXCp7DwBmV_b2RTAQj6H_bNNuCx714YPl2bDz1CaijuG1RZZYxDumO9Hq8fmVW80n0qRVQdXV3Ys68N5BCP_a6u3ySVyYqg_c_c&new=https%3A%2F%2Fwww.nestnewyork.com%2F" target="_blank" rel="sponsored nofollow noopener">Shop NEST New York</a></p>
+        </div>
+        <p>Two candles from the marked-down list plus one full-price classic is a sensible first order; three seasonal sets is not. This range rewards depth in one scent and width across formats, and it punishes the opposite — a shelf of votives that never fill a room, and a three-wick burning in a hallway to no purpose.</p>
+        <p style="font-size:13px;color:#888;">Nestnewyork 的內容與價格以官網即時顯示為準（<a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=9ca9IpjsNniXCp7DwBmV_b2RTAQj6H_bNNuCx714YPl2bDz1CaijuG1RZZYxDumO9Hq8fmVW80n0qRVQdXV3Ys68N5BCP_a6u3ySVyYqg_c_c&new=https%3A%2F%2Fwww.nestnewyork.com%2F" target="_blank" rel="sponsored nofollow noopener">官網</a>）。本站部分連結為聯盟連結，成交時我們可能獲得佣金，不影響你支付的價格。</p>
+        </div>
+    </main>
+
+<footer id="privacy">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ClearGoals Reviews</h4>
+                    <p>Independent product review site making buying decisions simpler. Real testing, honest verdicts, zero bias.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <a href="../index.html#guides">Tech &amp; Gadgets</a>
+                    <a href="../index.html#guides">Home &amp; Kitchen</a>
+                    <a href="../index.html#guides">Fitness &amp; Lifestyle</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#guides">All Reviews</a>
+                    <a href="../index.html#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2026 ClearGoals Reviews. All Rights Reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autobatterie bei Online-Batterien: Ah, Ampere und Bauform | ClearGoals Reviews</title>
+    <meta name="description" content="Säure, EFB oder AGM, 60 bis 105 Ah, 540 bis 950 A: wie du bei Online-Batterien die richtige Batterie findest, was sie kostet und wann Vorbestellen sinnlos ist.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --dark:#181C20;
+            --dark-mid:#22272D;
+            --teal:#0D9488;
+            --teal-light:#2DD4BF;
+            --teal-pale:#E6F7F4;
+            --coral:#E8725C;
+            --sand:#FAF9F7;
+            --sand-deep:#F0EDE8;
+            --white:#FFF;
+            --warm:#5C6370;
+            --muted:#9CA3AF;
+            --line:#E5E2DC;
+            --shadow:0 4px 16px rgba(24,28,32,0.07);
+            --shadow-lg:0 12px 36px rgba(24,28,32,0.12);
+            --t:all .3s ease;
+        }
+        body {
+            font-family:'Outfit',sans-serif;
+            background:var(--sand);
+            color:var(--warm);
+            line-height:1.9;
+        }
+        h1,h2,h3,h4 { font-family:'Lora',serif; color:var(--dark); }
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+        header {
+            position:sticky;
+            top:0;
+            z-index:999;
+            background:rgba(250,249,247,0.88);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--line);
+        }
+        .nav-wrap { display:flex; justify-content:space-between; align-items:center; height:68px; }
+        .logo {
+            font-family:'Outfit',sans-serif;
+            font-size:21px;
+            font-weight:700;
+            color:var(--dark);
+            text-decoration:none;
+            letter-spacing:-0.3px;
+        }
+        .logo span { color:var(--teal); }
+        .nav-links a {
+            color:var(--warm);
+            text-decoration:none;
+            margin-left:30px;
+            font-size:14px;
+            font-weight:500;
+            transition:var(--t);
+        }
+        .nav-links a:hover { color:var(--teal); }
+        .article-wrap { max-width:780px; margin:64px auto; }
+        .crumb { font-size:13px; color:var(--muted); margin-bottom:22px; }
+        .crumb a { color:var(--muted); text-decoration:none; }
+        .crumb a:hover { color:var(--teal); }
+        .pill {
+            display:inline-block;
+            background:var(--teal-pale);
+            color:var(--teal);
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1.2px;
+            padding:6px 16px;
+            border-radius:30px;
+            margin-bottom:16px;
+        }
+        .article-wrap h1 { font-size:38px; line-height:1.3; margin-bottom:22px; }
+        .standfirst {
+            font-size:17.5px;
+            color:var(--warm);
+            margin-bottom:30px;
+            padding-bottom:26px;
+            border-bottom:1px solid var(--line);
+        }
+        .meta { font-size:13px; color:var(--muted); margin-bottom:30px; }
+        .article-body p { font-size:16.5px; margin-bottom:20px; }
+        .article-body h2 { font-size:27px; margin:44px 0 14px; }
+        .article-body h3 { font-size:20px; margin:30px 0 10px; color:var(--dark); }
+        .article-body ul, .article-body ol { margin:0 0 22px 20px; }
+        .article-body li { margin-bottom:9px; font-size:16px; }
+        .article-body li strong, .article-body p strong { color:var(--dark); }
+        .article-body a:not(.btn-teal) {
+            color:var(--teal);
+            font-weight:600;
+            text-decoration:none;
+            border-bottom:1px solid rgba(13,148,136,0.3);
+        }
+        .article-body a:not(.btn-teal):hover { color:var(--teal-light); }
+        .note {
+            background:var(--teal-pale);
+            border-left:4px solid var(--teal);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .note strong { color:var(--teal); }
+        .note p { margin-bottom:0; }
+        .warn {
+            background:#FFF1EE;
+            border-left:4px solid var(--coral);
+            border-radius:0 14px 14px 0;
+            padding:20px 24px;
+            margin:26px 0;
+        }
+        .warn strong { color:var(--coral); }
+        .warn p { margin-bottom:0; }
+        .card {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:28px 30px;
+            box-shadow:var(--shadow);
+            margin:28px 0;
+        }
+        .card h3 { margin-top:0; color:var(--teal); }
+        .card p:last-child { margin-bottom:0; }
+        table {
+            width:100%;
+            border-collapse:collapse;
+            margin:26px 0;
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:14px;
+            overflow:hidden;
+            font-size:15px;
+        }
+        th {
+            background:var(--sand-deep);
+            text-align:left;
+            padding:13px 16px;
+            font-family:'Outfit',sans-serif;
+            font-weight:700;
+            font-size:13px;
+            color:var(--dark);
+        }
+        td { padding:13px 16px; border-top:1px solid var(--line); }
+        td b { color:var(--teal); }
+        .verdict {
+            background:var(--dark);
+            border-radius:20px;
+            padding:34px;
+            margin:40px 0;
+        }
+        .verdict h3 { color:#fff; margin-top:0; }
+        .verdict .n {
+            font-family:'Lora',serif;
+            font-size:42px;
+            color:var(--teal-light);
+            margin-bottom:12px;
+        }
+        .verdict p { color:#C6CAD0; margin-bottom:0; font-size:16px; }
+        .verdict p + p { margin-top:12px; }
+        .cta {
+            background:var(--white);
+            border:1px solid var(--line);
+            border-radius:22px;
+            padding:38px 32px;
+            text-align:center;
+            margin:40px 0;
+            box-shadow:var(--shadow-lg);
+        }
+        .cta h3 { margin-top:0; font-size:24px; }
+        .cta p { color:var(--muted); font-size:15px; margin-bottom:22px; }
+        .btn-teal {
+            display:inline-block;
+            background:var(--teal);
+            color:#fff;
+            padding:14px 34px;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:14px;
+            box-shadow:0 4px 16px rgba(13,148,136,0.25);
+            transition:var(--t);
+        }
+        .btn-teal:hover { background:var(--teal-light); transform:translateY(-3px); }
+        footer { background:var(--dark); padding:56px 0 28px; margin-top:80px; }
+        .footer-grid {
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 1fr;
+            gap:40px;
+            margin-bottom:44px;
+        }
+        .footer-col h4 {
+            color:#fff;
+            margin-bottom:16px;
+            font-family:'Outfit',sans-serif;
+            font-size:16px;
+            font-weight:700;
+        }
+        .footer-col p { color:var(--muted); font-size:14px; }
+        .footer-col a {
+            display:block;
+            color:var(--muted);
+            text-decoration:none;
+            margin-bottom:10px;
+            font-size:14px;
+            transition:var(--t);
+        }
+        .footer-col a:hover { color:var(--teal-light); }
+        .copyright {
+            text-align:center;
+            color:#4A4E56;
+            font-size:13px;
+            padding-top:20px;
+            border-top:1px solid rgba(255,255,255,0.06);
+        }
+        @media(max-width:992px) { .footer-grid { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:640px) {
+            .article-wrap h1 { font-size:27px; }
+            .footer-grid { grid-template-columns:1fr; }
+            .nav-links { display:none; }
+            table { font-size:13.5px; }
+            th,td { padding:10px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="../index.html" class="logo">Clear<span>Goals</span></a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#guides">Reviews</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container article-wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Reviews</a> / Online Batterien guide</div>
+        <span class="pill">Batteries</span>
+        <h1>Autobatterie bei Online-Batterien: Ah, Ampere und Bauform</h1>
+        <p class="standfirst">Drei Angaben entscheiden beim Batteriekauf, und dieser Shop schreibt alle drei in den Produktnamen: die Kapazität in Ah, den Kaltstartstrom in Ampere und die Bauform über Kürzel wie LBN3/LB3/T6 oder H5/LN2/L2. Wer in dieser Reihenfolge liest, ist in wenigen Minuten bei der richtigen Batterie; wer mit dem Preis anfängt, kauft eine Batterie, die entweder nicht in den Halter passt oder die Start-Stopp-Automatik nicht verträgt. Der billigste Artikel im Regal ist hier nicht der günstigste Kauf.</p>
+        <div class="meta">October 11, 2026 &middot; 7 min read</div>
+
+        <div class="article-body">
+        <h2>Erst die Technologie, dann die Kapazität</h2>
+        <p>Der Shop unterscheidet im Namen sauber zwischen Säure-SLI, <strong>EFB</strong> und <strong>AGM</strong>, und er hängt an die Start-Stopp-Modelle ausdrücklich „Start-Stopp“ an. Für ein Fahrzeug mit Start-Stopp-Automatik ist die Säure-SLI damit die falsche Wahl, auch wenn sie mit <strong>59,83 €</strong> die günstigste Batterie der Liste ist: die günstigste richtige ist dann die EFB. Die Reihenfolge lautet also Technologie, dann Kapazität, dann Kaltstartstrom — und erst am Ende der Preis.</p>
+        <h2>Was die Batterien im Shop kosten</h2>
+        <table>
+            <thead><tr><th>Modell</th><th>Technologie</th><th>Kapazität</th><th>Kaltstartstrom</th><th>Preis</th></tr></thead>
+            <tbody>
+            <tr>
+            <td>Voltrana Säure SLI 60Ah 12V 600A VTSL60</td><td>Säure (SLI)</td><td>60 Ah</td><td>600 A</td><td>59,83 €</td></tr>
+            <tr>
+            <td>Voltrana EFB 60Ah 12V 640A VTE60</td><td>EFB</td><td>60 Ah</td><td>640 A</td><td>74,84 €</td></tr>
+            <tr>
+            <td>Voltrana EFB 70Ah 12V 700A VTEL70</td><td>EFB</td><td>70 Ah</td><td>700 A</td><td>82,84 €</td></tr>
+            <tr>
+            <td>Voltrana AGM 60Ah 12V 680A VTA60</td><td>AGM</td><td>60 Ah</td><td>680 A</td><td>86,36 €</td></tr>
+            <tr>
+            <td>Voltrana AGM 70Ah 12V 760A VTA70</td><td>AGM</td><td>70 Ah</td><td>760 A</td><td>114,78 €</td></tr>
+            <tr>
+            <td>VARTA N70 Blue Dynamic EFB 70Ah 760A</td><td>EFB</td><td>70 Ah</td><td>760 A</td><td>117,33 €</td></tr>
+            <tr>
+            <td>VARTA A7 Silver Dynamic AGM 70Ah 760A</td><td>AGM</td><td>70 Ah</td><td>760 A</td><td>131,89 €</td></tr>
+            <tr>
+            <td>VARTA A5 Silver Dynamic AGM 95Ah 850A</td><td>AGM</td><td>95 Ah</td><td>850 A</td><td>167,89 €</td></tr>
+            <tr>
+            <td>VARTA A4 Silver Dynamic AGM 105Ah 950A</td><td>AGM</td><td>105 Ah</td><td>950 A</td><td>189,89 €</td></tr>
+            </tbody>
+        </table>
+        <p>Full range and current prices: <a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=a206ciiuUsNPYz2RcJ7SQ6GaEtS_b4UQe5ehJG_aTDof3L0EEdB_bsFCfUYDO5vPcJ7MFQCk1_acrWQZzRlJelAl_aVAnjN5d9SDYyaKhng_c_c&new=https%3A%2F%2Fonline-batterien.de%2F" target="_blank" rel="sponsored nofollow noopener">Shop Online Batterien</a>.</p>
+        <h2>Die Bauform entscheidet, ob sie überhaupt passt</h2>
+        <p>Ein Blick in die Preisspalte zeigt zwei Dinge. Erstens kostet die Technologie mehr als die Kapazität: die 60-Ah-AGM von Voltrana liegt mit <strong>86,36 €</strong> über der 70-Ah-EFB mit <strong>82,84 €</strong>, also über zehn Amperestunden Unterschied hinweg. Zweitens spielt die Marke mit: die VARTA-EFB mit 70 Ah und 760 A steht mit <strong>117,33 €</strong> fast auf dem Niveau der Voltrana-AGM mit 70 Ah und 760 A für <strong>114,78 €</strong>, obwohl EFB die einfachere Technologie ist. Wer nur nach Ah sucht, zahlt für Kapazität, die er nicht braucht, und spart an der Technologie, die er braucht.</p>
+        <p>Der Kaltstartstrom ist die Angabe, die im Winter zählt, und sie wächst nicht automatisch mit der Kapazität: die 60-Ah-Modelle liegen zwischen 540 A und 680 A, die 70-Ah-Modelle zwischen 700 A und 760 A, die 95- und 105-Ah-Modelle bei 850 A und 950 A. Für ein kleines Fahrzeug mit Benzinmotor reicht eine 60-Ah-Batterie mit 540 A (VARTA D24 Blue Dynamic, <strong>74,87 €</strong>) völlig aus; für einen Diesel oder ein Fahrzeug mit vielen Verbrauchern ist der höhere Kaltstartstrom der eigentliche Grund, eine Nummer größer zu kaufen. Die Reihenfolge bleibt: gleiche Bauform, gleiche Technologie, dann der Kaltstartstrom, der zum Motor passt.</p>
+        <p>Ein 70-Ah-AGM mit 760 A gibt es in mehreren Gehäusen, und der Shop schreibt die Codes mit: LBN3/LB3/T6, H5/LN2/L2, H6/LN3/L3, H8/L5. Dieselbe Kapazität in der falschen Bauform passt nicht in den Halter, und das ist der häufigste Fehlkauf nach dem Technologie-Fehler. Deshalb lohnt der <strong>Autobatterie-Finder</strong>, der nach Modell sortiert ist — VW Golf 7, BMW e90 und e91, Fiat Ducato, Ford Transit, Skoda Octavia und viele mehr. Erst dort das Fahrzeug wählen, dann die drei Angaben aus dem Namen gegenprüfen.</p>
+        <h2>Lieferzeit 1-3 Tage — außer bei Vorbestellung</h2>
+        <p>Bei den meisten Artikeln steht „Auf Lager, Lieferzeit 1-3 Tage“ und „Versandkostenfrei“. Zwei Voltrana-Modelle sind dagegen ausdrücklich zur Vorbestellung ausgeschrieben, mit voraussichtlicher Verfügbarkeit ab <strong>16. Dezember 2026</strong> — darunter die AGM 60Ah für 86,36 € und die Säure-SLI für 59,83 €. Wer im Winter eine Batterie braucht, sollte also die Bestandszeile lesen und nicht nur den Preis: die günstigsten Modelle sind nicht zwingend die, die morgen ankommen.</p>
+        <h2>Der Wagen springt nicht an: laden, testen, tauschen</h2>
+        <p>Der Ratgeber des Shops ist hier die eigentliche Kaufhilfe, weil er die Reihenfolge vorgibt: erst laden, dann testen, dann wechseln. Wer diese drei Schritte überspringt, kauft eine Batterie, die vielleicht nur entladen war — und behält die alte als Reserve, ohne zu wissen, ob sie noch trägt. Ein Batterietester und ein Ladegerät passend zur Spannung beantworten diese Frage, bevor Geld für eine neue Batterie fließt, und sie bleiben im Werkzeugkasten, auch wenn die Batterie längst getauscht ist.</p>
+        <h2>Was beim Wechsel mit in den Korb gehört</h2>
+        <ul>
+            <li>Polklemmen und Polfett: alte Klemmen gehen beim Lösen oft kaputt, und ohne Fett setzt sich Grünspan an den Polen an.</li>
+            <li>Ein Batterietester oder eine Batterieüberwachung, wenn du wissen willst, ob die alte Batterie wirklich am Ende war.</li>
+            <li>Ein Ladegerät passend zur Spannung — der Shop filtert 12, 24, 36 und 48 V — und fürs Wohnmobil einen Ladebooster oder einen DC-DC-Wandler.</li>
+            <li>Ein Überbrückungskabel oder ein Starthilfegerät, solange die neue Batterie noch nicht eingebaut ist.</li>
+            <li>Der Ratgeber beantwortet die Fragen daneben: Autobatterie laden, testen, überbrücken und wechseln, dazu AGM, EFB und die Batterie für Kurzstrecken.</li>
+        </ul>
+        <h2>Die zweite Hälfte des Shops: Solar, Speicher, Wallbox</h2>
+        <p>Unter Erneuerbare Energie verkauft derselbe Shop Balkonkraftwerke in 800 Watt und bis 1600 Watt, für Fassade, Garten und mit Speicher, dazu Solarspeicher in Hochvolt und Niedervolt, Wechselrichter samt Off-Grid-Varianten, Wallboxen mit Halterung, Kabel und RFID-Karten, Wärmepumpen und USV-Anlagen. Der Ratgeber erklärt daneben Anmeldung, Förderung und den Nullsteuersatz. Das ist praktisch, weil Batterie und Speicher dieselbe Frage sind — Kapazität, Strom und Lebensdauer — nur in verschiedenen Größenordnungen. Ein Beispiel aus dem Zubehör: der Victron Orion-Tr Smart 12/12 30A (360 W) DC/DC-Lader steht mit 143,88 € in der Liste und ist für Wohnmobil und Boot oft wichtiger als die teurere Batterie.</p>
+        <blockquote><p>Die teuerste Batterie ist die, die nicht passt: Kapazität und Kaltstartstrom stehen im Namen, die Bauform im Code, der Preis ganz unten.</p></blockquote>
+        <h2>Die Reihenfolge beim Kauf</h2>
+        <p>Fahrzeug im Autobatterie-Finder wählen, Bauform und Kaltstartstrom aus dem Namen übernehmen, dann zwischen EFB und AGM entscheiden — und erst danach die Liste nach Preis sortieren. Wer so vorgeht, landet bei 59,83 € bis 189,89 € je nach Fahrzeug, ohne eine Rückgabe zu brauchen, und nimmt Polfett und Polklemmen gleich mit.</p>
+        <div class="cta">
+            <p><a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=a206ciiuUsNPYz2RcJ7SQ6GaEtS_b4UQe5ehJG_aTDof3L0EEdB_bsFCfUYDO5vPcJ7MFQCk1_acrWQZzRlJelAl_aVAnjN5d9SDYyaKhng_c_c&new=https%3A%2F%2Fonline-batterien.de%2F" target="_blank" rel="sponsored nofollow noopener">Zum Shop von Online-Batterien</a></p>
+        </div>
+        <p>Für die alte Batterie bleibt die ehrliche Frage, ob sie wirklich defekt ist: laden, testen, erst dann tauschen. Der Shop liefert die Geräte für alle drei Schritte, und wer sie in dieser Reihenfolge benutzt, kauft seltener zweimal.</p>
+        <p style="font-size:13px;color:#888;">Online Batterien 的內容與價格以官網即時顯示為準（<a href="https://www.linkhaitao.com/index.php?mod=lhdeal&track=a206ciiuUsNPYz2RcJ7SQ6GaEtS_b4UQe5ehJG_aTDof3L0EEdB_bsFCfUYDO5vPcJ7MFQCk1_acrWQZzRlJelAl_aVAnjN5d9SDYyaKhng_c_c&new=https%3A%2F%2Fonline-batterien.de%2F" target="_blank" rel="sponsored nofollow noopener">官網</a>）。本站部分連結為聯盟連結，成交時我們可能獲得佣金，不影響你支付的價格。</p>
+        </div>
+    </main>
+
+<footer id="privacy">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ClearGoals Reviews</h4>
+                    <p>Independent product review site making buying decisions simpler. Real testing, honest verdicts, zero bias.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <a href="../index.html#guides">Tech &amp; Gadgets</a>
+                    <a href="../index.html#guides">Home &amp; Kitchen</a>
+                    <a href="../index.html#guides">Fitness &amp; Lifestyle</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#guides">All Reviews</a>
+                    <a href="../index.html#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2026 ClearGoals Reviews. All Rights Reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>
